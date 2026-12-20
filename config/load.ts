@@ -79,8 +79,8 @@ export function validateAgainstRepos(cfg: Config, slugs: string[]): string[] {
   const have = new Set(slugs);
   const errs: string[] = [];
   for (const p of cfg.pinned) if (!have.has(p)) errs.push(`pinned repo "${p}" is not in the repository list.`);
-  for (const h of cfg.hidden) if (!have.has(h)) errs.push(`hidden repo "${h}" is not in the repository list.`);
-  for (const s of Object.keys(cfg.overrides)) if (!have.has(s)) errs.push(`overrides entry "${s}" is not in the repository list.`);
+  // Hidden names are already removed from the fetched list, so they are not checked against it.
+  for (const s of Object.keys(cfg.overrides)) if (!have.has(s) && !cfg.hidden.includes(s)) errs.push(`overrides entry "${s}" is not in the repository list.`);
   return errs;
 }
 

@@ -1,4 +1,4 @@
-// Build step for Vercel: optional live fetch, then the site build with base "/".
+// Build step for Vercel: live fetch when a token is set, otherwise the committed snapshot, then the site build with base "/".
 // With GITHUB_TOKEN set (a read-only token on the Vercel project) the fetch runs live.
 // Without it the GraphQL API usually refuses the call; the build then stops with a clear
 // message, unless a repos.json is already present.
@@ -11,8 +11,17 @@ const run = (cmd, env = {}) =>
   spawnSync(cmd, { cwd: root, stdio: 'inherit', shell: true, env: { ...process.env, ...env } }).status ?? 1;
 
 const hasToken = Boolean(process.env.GITHUB_TOKEN?.trim());
-if (!hasToken) console.log('GITHUB_TOKEN is not set: trying an unauthenticated fetch (the API may refuse it).');
-const fetched = run('npm run fetch', { LAUNCHPAD_LIVE: 'yes' }) === 0;
+const snapshot = existsSync(join(root, 'src', 'data', 'repos.json'));
+let fetched = false;
+if (hasToken) {
+  fetched = run('npm run fetch', { LAUNCHPAD_LIVE: 'yes' }) === 0;
+} else if (snapshot) {
+  console.log('GITHUB_TOKEN is not set: building from the committed snapshot src/data/repos.json.');
+  fetched = true;
+} else {
+  console.log('GITHUB_TOKEN is not set and there is no snapshot: trying an unauthenticated fetch (the API may refuse it).');
+  fetched = run('npm run fetch', { LAUNCHPAD_LIVE: 'yes' }) === 0;
+}
 
 if (!fetched && !existsSync(join(root, 'src', 'data', 'repos.json'))) {
   console.error(

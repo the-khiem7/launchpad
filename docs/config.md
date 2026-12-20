@@ -16,13 +16,13 @@ The automatic rules live in `config/rules.yaml`. They are tried top to bottom an
 
 ## Example
 
-To show a repo called `irys` as "IRYS", put it in Apps and tools, give it the eye icon and feature it:
+To show the repo `irys-desktop` as "IRYS", put it in Apps and tools, give it the eye icon and feature it:
 
 ```yaml
-pinned: [irys]
+pinned: [irys-desktop]
 
 overrides:
-  irys:
+  irys-desktop:
     name: IRYS
     category: apps
     icon: eye
@@ -42,7 +42,7 @@ It prints `OK` or a plain list of problems, for example an unknown category, a r
 node config/draft.ts --repos src/data/repos.json
 ```
 
-This prints a proposed `overrides:` block and a table (repo, category, confidence, and which rule matched). Review the rows marked `low`, copy what you want into the config, and re-run the check. It works offline. To try it on made-up data use `--repos config/fixtures/repos.sample.json`.
+This prints a proposed `overrides:` block and a table (repo, category, confidence, and which rule matched). To see what the rules alone would choose, ignoring your overrides, add `--rules-only`. Review the rows marked `low`, copy what you want into the config, and re-run the check. It works offline. To try it on made-up data use `--repos config/fixtures/repos.sample.json`.
 
 ## Tests
 
@@ -51,4 +51,5 @@ node --test config/config.test.ts
 ```
 
 Needs Node 24 or newer (it runs the TypeScript files directly). No packages are installed.
+
 

@@ -2,23 +2,26 @@ import { readFileSync } from "node:fs";
 import { loadConfig, loadRules, type Config, type Rule } from "./load.ts";
 import { classify, type RepoInput } from "./rules.ts";
 
+/** The key used in the config: the repo slug (lowercase address name), else the name. */
+export const keyOf = (r: RepoInput): string => r.slug ?? r.name;
+
 export type Row = { repo: string; category: string; why: string; confidence: string };
 export type Draft = { rows: Row[]; overridesBlock: string; report: string };
 
 /** Pure and deterministic: same input gives the same text. Rows are sorted by repo name. */
 export function draft(repos: RepoInput[], cfg: Config, rules: Rule[]): Draft {
-  const sorted = repos.slice().sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
+  const sorted = repos.slice().sort((a, b) => (keyOf(a) < keyOf(b) ? -1 : keyOf(a) > keyOf(b) ? 1 : 0));
   const rows: Row[] = [];
   const block: string[] = ["overrides:"];
   for (const r of sorted) {
-    const own = cfg.overrides[r.name];
+    const own = cfg.overrides[keyOf(r)];
     if (own?.category) {
-      rows.push({ repo: r.name, category: own.category, why: "set by owner in overrides", confidence: "high" });
+      rows.push({ repo: keyOf(r), category: own.category, why: "set by owner in overrides", confidence: "high" });
       continue;
     }
     const m = classify(r, rules, cfg);
-    rows.push({ repo: r.name, category: m.category, why: m.why, confidence: m.confidence });
-    block.push(`  ${r.name}:`);
+    rows.push({ repo: keyOf(r), category: m.category, why: m.why, confidence: m.confidence });
+    block.push(`  ${keyOf(r)}:`);
     block.push(`    category: ${m.category}${m.confidence === "low" ? "   # check: no rule matched" : ""}`);
   }
   const w = (k: keyof Row) => Math.max(k.length, ...rows.map((x) => x[k].length));
@@ -42,7 +45,9 @@ if (import.meta.main) {
   const args = process.argv.slice(2);
   const opt = (flag: string, dflt: string) => { const i = args.indexOf(flag); return i >= 0 && args[i + 1] ? args[i + 1] : dflt; };
   try {
-    const cfg = loadConfig(opt("--config", "launchpad.config.yaml"));
+    let cfg = loadConfig(opt("--config", "launchpad.config.yaml"));
+    // --rules-only: ignore the owner's overrides to see what the rules alone would choose.
+    if (args.includes("--rules-only")) cfg = { ...cfg, overrides: {} };
     const rules = loadRules(opt("--rules", "config/rules.yaml"), cfg);
     const d = draft(readRepos(opt("--repos", "src/data/repos.json")), cfg, rules);
     console.log("# Proposed overrides (paste into launchpad.config.yaml after review)\n");
@@ -54,3 +59,5 @@ if (import.meta.main) {
     process.exit(1);
   }
 }
+
+

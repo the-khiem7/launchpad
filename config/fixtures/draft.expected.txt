@@ -1,17 +1,17 @@
-repo                  category   confidence  why
-aws-deploy-scripts    cloud      high        rule "cloud-name": name has "aws"
-budget-cli            apps       high        rule "apps-name": name has "cli"
-color-kit             libraries  high        rule "libraries-name": name has "kit"
-garden-journal        other      low         no rule matched; used the default category
-irys                  apps       high        set by owner in overrides
-misc-bits             other      low         no rule matched; used the default category
-pixel-notes           docs       high        rule "docs-name": name has "notes"
-puzzle-game           web        medium      rule "web-name": description has "browser"
-react-tutorial-steps  learning   high        rule "learning-name": name has "tutorial"
-sales-forecast        data       medium      rule "data-name": description has "dataset"
-sample-landing        web        high        rule "web-name": name has "landing"
-terraform-playground  learning   high        rule "learning-name": name has "playground"
-tiny-router           libraries  medium      rule "libraries-name": description has "library"
-webhook-relay         other      low         no rule matched; used the default category
+repo                  category  confidence  why
+aws-deploy-scripts    cloud     high        rule "cloud": name has "aws"
+budget-cli            apps      high        rule "apps": name has "cli"
+color-kit             other     low         no rule matched; used the default category
+garden-journal        other     low         no rule matched; used the default category
+irys                  apps      medium      rule "apps": description has "desktop"
+misc-bits             other     low         no rule matched; used the default category
+pixel-notes           docs      high        rule "guides": name has "notes"
+puzzle-game           other     low         no rule matched; used the default category
+react-tutorial-steps  learning  high        rule "learning": name has "tutorial"
+sales-forecast        other     low         no rule matched; used the default category
+sample-landing        other     low         no rule matched; used the default category
+terraform-playground  learning  high        rule "learning": name has "playground"
+tiny-router           other     low         no rule matched; used the default category
+webhook-relay         other     low         no rule matched; used the default category
 
-14 repos, 3 with low confidence (please check these).
+14 repos, 8 with low confidence (please check these).

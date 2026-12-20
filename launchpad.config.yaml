@@ -15,62 +15,271 @@ default_category: other
 #   order  a number; sets the position, must not repeat
 categories:
   - id: apps
-    title: Apps and tools
-    blurb: Programs you can run, from small utilities to full apps.
+    title: Apps and extensions
+    blurb: Desktop apps, tray tools and browser extensions you can run.
     icon: grid
     order: 1
-  - id: web
-    title: Web
-    blurb: Websites, web apps and front-end work.
-    icon: globe
+  - id: devtools
+    title: Developer tools
+    blurb: Helpers for Git history, commits and work reports.
+    icon: terminal
     order: 2
-  - id: libraries
-    title: Libraries
-    blurb: Reusable code, packages and SDKs.
-    icon: box
+  - id: agents
+    title: Agent skills and workflows
+    blurb: Skills, MCP setups and workflows for AI assistants.
+    icon: sparkle
     order: 3
-  - id: data
-    title: Data and AI
-    blurb: Data analysis, models and notebooks.
-    icon: chart
-    order: 4
   - id: cloud
-    title: Cloud and ops
-    blurb: Infrastructure, deployment and automation.
+    title: Cloud, data and homelab
+    blurb: Cloud builds, data jobs, containers and self-hosted setups.
     icon: cloud
+    order: 4
+  - id: docs
+    title: Guides, workshops and notes
+    blurb: Step-by-step guides, hands-on workshops, templates and notes.
+    icon: file-text
     order: 5
   - id: learning
-    title: Learning and experiments
-    blurb: Courses, exercises, prototypes and trials.
+    title: Study and hobby projects
+    blurb: Course work, hackathon entries, small apps and games.
     icon: flask
     order: 6
-  - id: docs
-    title: Docs and notes
-    blurb: Writing, notes and reference material.
-    icon: file-text
-    order: 7
   - id: other
     title: Other
     blurb: Everything that does not fit elsewhere.
     icon: dots
-    order: 8
-
+    order: 7
 # The Featured row at the top of the page, in this order.
-# Use repo names. A pinned repository must not also be hidden.
-pinned: [irys]
+# Use repo names (the lowercase address name). A pinned repo must not also be hidden.
+#   irys-desktop        a finished app with a clear purpose and a good icon candidate
+#   agentmindstudio     the largest and most polished project
+#   baselinedocs-skills the most starred repo and the one the others build on
+#   remotune            a small tool that solves one concrete problem well
+#   commit-composer     shows the commit-tool family and is easy to explain in one line
+pinned: [irys-desktop, agentmindstudio, baselinedocs-skills, remotune, commit-composer]
 
 # Repositories to leave out of the site entirely (a short list of names).
 # The same can be done per repo with "hidden: true" under overrides.
+# Kept empty on purpose. Candidates you may want to hide:
+#   the-khiem7                          profile page of the account, not a project
+#   hextra-starter-template             an unchanged starter template
+#   first-dev-sec-ops-journey           a template for a documentation site
+#   manhattandataways-redshiftspectrum  a template for a documentation site
+#   cozyhome-naverhackathon2025         classroom hackathon template
+#   experientialentrepreneurship1       a course page, no code
+#   aws-firstcloudjourney               description is only a link
+#   wed-appleweb, ttk-piano-center-jsp  early school exercises
 hidden: []
 
-# Changes for single repositories. The key is the repo name.
+# Changes for single repositories. The key is the repo name (lowercase).
 # Every field is optional:
 #   name      the title to show instead of the repo name
 #   category  an id from the categories above; beats the automatic rules
 #   hidden    true to leave this repo out
 #   icon      a glyph name to use instead of the icon from the repo
+# Lines marked "check" are low-confidence guesses from the draft; please look at them first.
+# This block was drafted by config/draft.ts and reviewed in config/REVIEW.md.
 overrides:
-  irys:
-    name: IRYS
+  agentbook:
+    name: "AgentBook"
+    category: agents
+  agentforge-workshop:
+    name: "AgentForge Workshop"
+    category: docs
+  agentmindstudio:
+    name: "AgentMindStudio"
     category: apps
-    icon: eye
+  agentmindstudio-electrobun:
+    name: "AgentMindStudio (ElectroBun)"
+    category: apps
+  agentworks:
+    name: "AgentWorks"
+    category: agents
+  aioaws:
+    name: "AIoAWS"
+    category: docs
+  amazon-bedrock-agentcore:
+    name: "Amazon Bedrock AgentCore Workshop"
+    category: docs
+  amazon-bedrock-agentcore-handon:
+    name: "Amazon Bedrock AgentCore Hands-on"
+    category: cloud
+  aws-adr:
+    name: "AWS ADR"
+    category: agents
+  aws-firstcloudjourney:
+    name: "AWS First Cloud Journey"
+    category: docs   # check: low confidence
+  aws-knowledgezone:
+    name: "AWS Knowledge Zone"
+    category: agents
+  aws-martech-multiagent:
+    name: "AWS MarTech Multi-Agent"
+    category: agents
+  aws-mcp-station:
+    name: "AWS MCP Station"
+    category: agents
+  aws-scp-workshop:
+    name: "AWS SCP Workshop"
+    category: docs
+  baselinedocs-skills:
+    name: "Baselinedocs Skills"
+    category: agents
+  chatcargo:
+    name: "ChatCargo"
+    category: apps
+  chatcargoskills:
+    name: "ChatCargo Skills"
+    category: agents
+  chronicle-composer:
+    name: "Chronicle Composer"
+    category: devtools
+  cinemoire:
+    name: "Cinemoire"
+    category: apps
+  claimrequestsystem-aspnet:
+    name: "Claim Request System (ASP.NET)"
+    category: learning
+  codex-aws-plugin:
+    name: "AWS Plugins Setup Guide"
+    category: agents
+  commit-composer:
+    name: "Commit Composer"
+    category: devtools
+  commitisan:
+    name: "Commitisan"
+    category: devtools
+  cozyhome-naverhackathon2025:
+    name: "Cozy Home (Hackathon 2025)"
+    category: learning
+  displaywise:
+    name: "DisplayWise"
+    category: apps
+  docker-zero:
+    name: "Docker Zero"
+    category: apps
+  drawio-ai-kit-installer:
+    name: "Draw.io AI Kit Installer"
+    category: agents
+  enterpriseiq:
+    name: "EnterpriseIQ"
+    category: cloud
+  experientialentrepreneurship1:
+    name: "Experiential Entrepreneurship 1"
+    category: learning
+  fcaj-hugo-devcontainer:
+    name: "FCAJ Hugo Devcontainer"
+    category: docs
+  first-dev-sec-ops-journey:
+    name: "First DevSecOps Journey"
+    category: docs
+  flowershop-wpf:
+    name: "Flower Shop (WPF)"
+    category: learning
+  frontdoor:
+    name: "Frontdoor"
+    category: agents
+  git-cm:
+    name: "git-cm"
+    category: devtools
+  gitpilot:
+    name: "GitPilot"
+    category: devtools
+  googlecanvasdownload:
+    name: "Google Canvas Download"
+    category: apps
+  gouptime:
+    name: "GoUptime"
+    category: apps
+  happy-harvest-unity:
+    name: "Happy Harvest (Unity)"
+    category: learning
+  hextra-starter-template:
+    name: "Hextra Starter Template"
+    category: docs
+  homeware:
+    name: "Homeware"
+    category: docs
+  irys-desktop:
+    name: "IRYS"
+    category: apps
+  jenkins-docker-builder:
+    name: "Jenkins Docker Builder"
+    category: cloud
+  kai-artifact:
+    name: "Kai Artifact"
+    category: docs
+  knowtion:
+    name: "KNowtion"
+    category: docs
+  manhattan-dataways-glueetl:
+    name: "Manhattan DataWays Glue ETL"
+    category: cloud
+  manhattandataways-redshiftspectrum:
+    name: "Manhattan DataWays Redshift Spectrum"
+    category: docs
+  mongodb-semanticsearch-workshop:
+    name: "MongoDB Semantic Search Workshop"
+    category: docs
+  myhomelab-zimaos:
+    name: "MyHomeLab ZimaOS"
+    category: cloud
+  northflank-deployment:
+    name: "Northflank Deployment Guide"
+    category: docs
+  orcawebclient:
+    name: "Orca Web Client"
+    category: apps
+  penguinspace:
+    name: "PenguinSpace"
+    category: apps
+  penguinspacestudio:
+    name: "PenguinSpace Studio"
+    category: apps
+  pixeladventure-unity:
+    name: "Pixel Adventure (Unity)"
+    category: learning
+  productmanagement-aspnetmvc:
+    name: "Product Management (ASP.NET MVC)"
+    category: learning
+  productmanagement-razorpages:
+    name: "Product Management (Razor Pages)"
+    category: learning
+  redmy:
+    name: "RedMy"
+    category: devtools
+  remotune:
+    name: "Remotune"
+    category: apps
+  sheetflow:
+    name: "SheetFlow"
+    category: apps
+  skill-foundry:
+    name: "Skill Foundry"
+    category: agents
+  snakeaid-amazonecs:
+    name: "SnakeAid on Amazon ECS"
+    category: cloud
+  stone-age-world-platformer-unity:
+    name: "Stone Age World (Unity)"
+    category: learning
+  taskmaker:
+    name: "TaskMaker"
+    category: devtools
+  the-khiem7:
+    name: "the-khiem7"
+    category: other
+  ttk-piano-center-jsp:
+    name: "TTK Piano Center"
+    category: learning
+  vitaflow-razorpage:
+    name: "VitaFlow (Razor Pages)"
+    category: learning
+  wed-appleweb:
+    name: "Apple Web Showcase"
+    category: learning
+  your-first-aws-cert:
+    name: "Your First AWS Cert"
+    category: docs
+
+

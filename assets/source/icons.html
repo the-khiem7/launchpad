@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Launchpad app icons</title>
+<!-- Source of public/icons/*.png (home screen and install icons). Same mark as brand.html (symbol lp-mark).
+     Render from the repository root, light theme only, then convert the WebP files to PNG:
+     fd render assets/source/icons.html --root assets/source --out <scratch> --themes light
+     icon-192 and icon-512 keep their alpha; icon-maskable-512 and apple-touch-icon are full-bleed on the solid
+     ink-blue ground #0b1130 (the dark --bg0 token), mark inside the 80 percent safe zone. -->
+<script src="shared.js"></script>
+<link rel="stylesheet" href="shared.css">
+<style>
+  .mk { width: 100%; height: 100%; display: block; }
+  .ground { background: #0b1130; display: grid; place-items: center; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="mg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7f9cff"/><stop offset="1" stop-color="#5a3fc0"/></linearGradient>
+    <radialGradient id="glow"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+  </defs>
+  <symbol id="lp-mark" viewBox="0 0 96 96">
+    <rect x="4" y="4" width="88" height="88" rx="24" fill="url(#mg)"/>
+    <rect x="4.75" y="4.75" width="86.5" height="86.5" rx="23.5" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.5"/>
+    <g fill="#fff" fill-opacity=".62">
+      <circle cx="28" cy="32" r="6"/><circle cx="48" cy="32" r="6"/>
+      <circle cx="28" cy="52" r="6"/><circle cx="48" cy="52" r="6"/><circle cx="68" cy="52" r="6"/>
+      <circle cx="28" cy="72" r="6"/><circle cx="48" cy="72" r="6"/><circle cx="68" cy="72" r="6"/>
+    </g>
+    <circle cx="68" cy="30" r="17" fill="url(#glow)"/>
+    <circle cx="68" cy="30" r="8" fill="#fff"/>
+  </symbol>
+</svg>
+<div class="sheet">
+  <div class="item" id="icon-192" data-finish="transparent" style="width:96px; height:96px; background:none"><svg class="mk"><use href="#lp-mark"/></svg></div>
+  <div class="item" id="icon-512" data-finish="transparent" style="width:256px; height:256px; background:none"><svg class="mk"><use href="#lp-mark"/></svg></div>
+  <div class="item ground" id="icon-maskable-512" data-finish="plain" style="width:256px; height:256px; background:#0b1130"><svg style="width:56%; height:56%" viewBox="0 0 96 96"><use href="#lp-mark"/></svg></div>
+  <div class="item ground" id="apple-touch-icon" data-finish="plain" style="width:90px; height:90px; background:#0b1130"><svg style="width:84%; height:84%" viewBox="0 0 96 96"><use href="#lp-mark"/></svg></div>
+</div>
+</body>
+</html>

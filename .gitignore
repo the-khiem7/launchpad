@@ -5,6 +5,5 @@ dist/
 *.log
 .env
 .env.*
-src/data/repos.json
 config/REVIEW.md
 .frontdoor/

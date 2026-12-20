@@ -13,10 +13,10 @@ code_ref: "unknown"
 
 | Phase | Scope | Depends on | Status |
 |---|---|---|---|
-| Phase 1 | Data: GitHub fetch, config draft | - | planned |
-| Phase 2 | Drawer view | Phase 1, sketches approved | planned |
-| Phase 3 | Store view | Phase 1, sketch approved | planned |
-| Phase 4 | Deploy: GitHub Pages and Vercel | Phase 2, Phase 3 | planned |
+| Phase 1 | Data: GitHub fetch, config draft | - | done |
+| Phase 2 | Drawer view | Phase 1, sketches approved | done |
+| Phase 3 | Store view | Phase 1, sketch approved | done |
+| Phase 4 | Deploy: GitHub Pages and Vercel | Phase 2, Phase 3 | files written, not run |
 | Phase 5 | Polish: manifest, profile README link | Phase 4 | planned |
 
 ## Phase 1: Data
@@ -70,4 +70,6 @@ Acceptance: both deployments load the home page and a detail page with working l
 
 ## Next action
 
-- Orchestrator: summarise Phase 1 for the owner to confirm, start the data fetch and the config draft, and draw the three sketches for owner approval. Do not create the GitHub repository or push without the owner's go.
+- Owner go needed to create the GitHub repository named launchpad, push, and switch on Pages. Leak audit of the tracked files and commit history was run 2026-12-20 before any push.
+- Vercel needs a read-only token in its project settings (the GitHub API refuses unauthenticated GraphQL).
+- Phase 5: web manifest for Add to Home screen; profile README link only with the owner's go.

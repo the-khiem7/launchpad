@@ -22,6 +22,8 @@ code_ref: "unknown"
 | LPD-D7 | Name and address | closed | - |
 | LPD-D8 | Deploy targets and refresh | closed | - |
 | LPD-D9 | Sketch approval before UI code | closed | - |
+| LPD-D10 | Visual direction: glassmorphism | closed | LPD-D9 |
+| LPD-D11 | Generated icons use a pictogram | closed | LPD-D5 |
 | LPD-Q1 | GitHub API limits and caching | open | LPD-D8 |
 
 ## Closed decisions
@@ -80,6 +82,17 @@ code_ref: "unknown"
 
 - Decision: Drawer view on desktop, drawer view on phone and store view (with the bottom sheet) each get a plain-word description, a sketch and measurable acceptance criteria; the owner approves each sketch before any code for it. Owner standing rule for all projects; recorded for this pack 2026-12-20.
 - Why: text alone drifted between owner, analyst, orchestrator and workers on an earlier project [user].
+
+### LPD-D10: Visual direction: glassmorphism
+
+- Decision: The interface uses a serious, polished glassmorphism look (frosted translucent panels, blur, subtle borders, light and dark themes, realistic generated icons, no playful elements). Decided by the owner, 2026-12-20; the glass sketches are approved under LPD-D9.
+- Why: the owner rejected the first sketches as cartoon-like and not serious [user].
+- Rejected: hand-drawn wireframe look with letter tiles - rejected by the owner [user].
+
+### LPD-D11: Generated icons use a pictogram
+
+- Decision: When a repository has no icon file, the build generates a squircle icon tinted from the language color with a pictogram chosen from the name, description and category; a letter is the last fallback. This refines LPD-D5. Recorded by the orchestrator after the approved sketches showed pictogram icons [agent].
+- Why: the approved sketches use pictogram icons, and first-letter tiles were part of the rejected look [agent].
 
 ## Open questions
 

@@ -9,12 +9,18 @@
 .appicon > img[data-ok] { opacity: 1; }
 
 /* Tile: icon, short name, language dot. Shared by the drawer and any list of repos. */
-.tile { display: flex; flex-direction: column; align-items: center; gap: 7px; text-align: center; min-width: 0; padding: 4px 2px; border-radius: 16px; }
+.tile { container-type: inline-size; display: flex; flex-direction: column; align-items: center; gap: 7px; text-align: center; min-width: 0; padding: 4px 2px; border-radius: 16px; }
 .tile .appicon { transition: transform .15s ease; }
 .tile:hover .appicon { transform: translateY(-2px) scale(1.04); }
 .tile:active .appicon { transform: scale(.97); }
-.tile .nm { display: flex; align-items: flex-start; justify-content: center; gap: 5px; max-width: 100%; font-size: 12.5px; font-weight: 500; line-height: 1.2; color: var(--ink); }
-.tile .nm .dot { margin: 4px 0 0; }
-.tile .nm .t {
-  min-width: 0; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+/* Label: the dot is inline in the same line box as the name, so it always sits on the first line. */
+.tile .nm {
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden;
+  max-width: 100%; font-weight: 500;
+  /* size from the longest word (--l, in characters) and the tile width: 12.5px when it fits, down to 10px */
+  font-size: clamp(10px, calc((100cqw - 14px) / (var(--l, 8) * .56)), 12.5px); line-height: 1.25; color: var(--ink);
+  overflow-wrap: normal; word-break: normal; hyphens: none;
 }
+.tile .nm .dot { margin-right: 5px; vertical-align: 0; position: relative; top: -1px; }
+.tile .nm.one { display: block; }
+.tile .nm.one .in { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

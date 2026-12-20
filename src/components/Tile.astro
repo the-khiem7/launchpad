@@ -1,13 +1,18 @@
 ---
 // One repository as an icon with a short name and a language dot; links to its page.
+// The label keeps the dot on the first line with the name and never breaks inside a word:
+// the font size shrinks with the longest word (see --l in icon.css), and names with a very long word use one line with an ellipsis.
 import AppIcon from './AppIcon.astro';
 import type { SiteRepo } from '../lib/site-data.ts';
 import { repoHref } from '../lib/paths.ts';
 
 interface Props { repo: SiteRepo; base: string; size?: number; /** Name the icon for the shared-element morph to the store page. Once per slug per page. */ morph?: boolean }
 const { repo, base, size, morph = false } = Astro.props;
+const longest = Math.max(0, ...repo.name.split(/\s+/).map((w) => Array.from(w).length));
+const words = repo.name.trim().split(/\s+/).length;
+const one = words === 1 ? longest >= 12 : longest >= 14;
 ---
 <a class="tile" href={repoHref(base, repo.slug)} data-slug={repo.slug} title={repo.language ? `${repo.name} (${repo.language})` : repo.name}>
   {morph ? <span class="ti" transition:name={`icon-${repo.slug}`}><AppIcon repo={repo} size={size} /></span> : <AppIcon repo={repo} size={size} />}
-  <span class="nm">{repo.language && <span class="dot" style={`background:${repo.languageColor ?? 'var(--muted)'}`}></span>}<span class="t">{repo.name}</span></span>
+  <span class={one ? 'nm one' : 'nm'} style={`--l:${longest}`}><span class="in">{repo.language && <span class="dot" style={`background:${repo.languageColor ?? 'var(--muted)'}`}></span>}{repo.name}</span></span>
 </a>

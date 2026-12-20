@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { loadConfig, loadRules, type Config, type Rule } from '../../config/load.ts';
 import { classify } from '../../config/rules.ts';
 import type { Repo } from './repos.ts';
-import { rawIconUrl, resolveGlyph } from './icon.ts';
+import { chooseGlyph, rawIconUrl } from './icon.ts';
 
 export interface SiteCategory {
   id: string;
@@ -88,7 +88,7 @@ export function buildSiteData(repos: Repo[], cfg: Config, rules: Rule[] = []): S
       cloneUrl: r.cloneUrl,
       readmeStart: r.readmeStart,
       iconUrl: rawIconUrl(r.url, r.iconPath),
-      glyph: resolveGlyph(o.icon, cat?.icon, category),
+      glyph: chooseGlyph({ name: `${r.name} ${o.name ?? ''}`, description: r.description }, o.icon, cat?.icon, category),
     });
   }
 

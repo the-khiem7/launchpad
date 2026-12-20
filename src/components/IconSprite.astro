@@ -3,11 +3,11 @@
 // Render it once per page, near the top of <body>, with the repos whose icons the page shows.
 import { PICTOGRAMS, iconColors } from '../lib/icon.ts';
 
-interface Props { repos: Array<{ languageColor: string | null; category: string }> }
+interface Props { repos: Array<{ languageColor: string | null; category: string; slug?: string }> }
 const { repos } = Astro.props;
 const seen = new Map<string, { top: string; bottom: string }>();
 for (const r of repos) {
-  const c = iconColors(r.languageColor, r.category);
+  const c = iconColors(r.languageColor, r.category, r.slug);
   if (!seen.has(c.key)) seen.set(c.key, c);
 }
 const grads = [...seen.entries()];

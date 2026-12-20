@@ -7,12 +7,12 @@ import { iconColors } from '../lib/icon.ts';
 import '../styles/icon.css';
 
 interface Props {
-  repo: { name: string; category: string; languageColor: string | null; iconUrl: string | null; glyph: string };
+  repo: { slug?: string; name: string; category: string; languageColor: string | null; iconUrl: string | null; glyph: string };
   /** Size in px; default comes from the --s CSS variable (68). */
   size?: number;
 }
 const { repo, size } = Astro.props;
-const c = iconColors(repo.languageColor, repo.category);
+const c = iconColors(repo.languageColor, repo.category, repo.slug);
 const letter = (Array.from(repo.name.trim())[0] ?? '?').toUpperCase();
 ---
 <span class="appicon" style={size ? `--s:${size}px` : undefined} aria-hidden="true">

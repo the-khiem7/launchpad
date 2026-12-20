@@ -1,0 +1,257 @@
+{
+  "data": {
+    "repositoryOwner": {
+      "repositories": {
+        "nodes": [
+          {
+            "name": "irys",
+            "description": "Example app with a release and an icon",
+            "isFork": false,
+            "isPrivate": false,
+            "pushedAt": "2026-12-01T08:00:00Z",
+            "homepageUrl": "https://example.org/irys",
+            "url": "https://github.com/the-khiem7/irys",
+            "stargazerCount": 12,
+            "primaryLanguage": {
+              "color": "#3178c6",
+              "name": "TypeScript"
+            },
+            "latestRelease": {
+              "url": "https://github.com/the-khiem7/irys/releases/tag/v1.0.0"
+            },
+            "readme": {
+              "text": "# irys\n\nA sample project."
+            },
+            "tree": {
+              "entries": [
+                {
+                  "type": "blob",
+                  "name": "README.md"
+                },
+                {
+                  "type": "blob",
+                  "name": "Icon.SVG"
+                },
+                {
+                  "type": "tree",
+                  "name": "src"
+                }
+              ]
+            }
+          },
+          {
+            "name": "forked-lib",
+            "description": "A fork that must be hidden",
+            "isFork": true,
+            "isPrivate": false,
+            "pushedAt": "2026-11-01T10:00:00Z",
+            "homepageUrl": null,
+            "url": "https://github.com/the-khiem7/forked-lib",
+            "stargazerCount": 0,
+            "primaryLanguage": {
+              "color": "#3178c6",
+              "name": "TypeScript"
+            },
+            "latestRelease": null,
+            "readme": {
+              "text": "# forked-lib\n\nA sample project."
+            },
+            "tree": {
+              "entries": [
+                {
+                  "type": "blob",
+                  "name": "README.md"
+                },
+                {
+                  "type": "tree",
+                  "name": "src"
+                }
+              ]
+            }
+          },
+          {
+            "name": "secret-tool",
+            "description": "Looks private and is flagged private",
+            "isFork": false,
+            "isPrivate": true,
+            "pushedAt": "2026-11-01T10:00:00Z",
+            "homepageUrl": null,
+            "url": "https://github.com/the-khiem7/secret-tool",
+            "stargazerCount": 0,
+            "primaryLanguage": {
+              "color": "#3178c6",
+              "name": "TypeScript"
+            },
+            "latestRelease": null,
+            "readme": {
+              "text": "# secret-tool\n\nA sample project."
+            },
+            "tree": {
+              "entries": [
+                {
+                  "type": "blob",
+                  "name": "README.md"
+                },
+                {
+                  "type": "tree",
+                  "name": "src"
+                }
+              ]
+            }
+          },
+          {
+            "name": "no-description",
+            "description": null,
+            "isFork": false,
+            "isPrivate": false,
+            "pushedAt": "2026-11-01T10:00:00Z",
+            "homepageUrl": null,
+            "url": "https://github.com/the-khiem7/no-description",
+            "stargazerCount": 0,
+            "primaryLanguage": {
+              "color": "#3178c6",
+              "name": "TypeScript"
+            },
+            "latestRelease": null,
+            "readme": {
+              "text": "# no-description\n\nA sample project."
+            },
+            "tree": {
+              "entries": [
+                {
+                  "type": "blob",
+                  "name": "README.md"
+                },
+                {
+                  "type": "tree",
+                  "name": "src"
+                }
+              ]
+            }
+          },
+          {
+            "name": "blank-description",
+            "description": "   ",
+            "isFork": false,
+            "isPrivate": false,
+            "pushedAt": "2026-11-01T10:00:00Z",
+            "homepageUrl": null,
+            "url": "https://github.com/the-khiem7/blank-description",
+            "stargazerCount": 0,
+            "primaryLanguage": {
+              "color": "#3178c6",
+              "name": "TypeScript"
+            },
+            "latestRelease": null,
+            "readme": {
+              "text": "# blank-description\n\nA sample project."
+            },
+            "tree": {
+              "entries": [
+                {
+                  "type": "blob",
+                  "name": "README.md"
+                },
+                {
+                  "type": "tree",
+                  "name": "src"
+                }
+              ]
+            }
+          },
+          {
+            "name": "plain-notes",
+            "description": "Notes tool without release or icon",
+            "isFork": false,
+            "isPrivate": false,
+            "pushedAt": "2026-10-15T09:30:00Z",
+            "homepageUrl": null,
+            "url": "https://github.com/the-khiem7/plain-notes",
+            "stargazerCount": 3,
+            "primaryLanguage": {
+              "color": "#3178c6",
+              "name": "TypeScript"
+            },
+            "latestRelease": null,
+            "readme": {
+              "text": "# plain-notes\n\nA sample project."
+            },
+            "tree": {
+              "entries": [
+                {
+                  "type": "blob",
+                  "name": "README.md"
+                },
+                {
+                  "type": "tree",
+                  "name": "src"
+                }
+              ]
+            }
+          },
+          {
+            "name": "shell-bits",
+            "description": "Scripts with no detected language",
+            "isFork": false,
+            "isPrivate": false,
+            "pushedAt": "2026-09-01T00:00:00Z",
+            "homepageUrl": null,
+            "url": "https://github.com/the-khiem7/shell-bits",
+            "stargazerCount": 0,
+            "primaryLanguage": null,
+            "latestRelease": null,
+            "readme": {
+              "text": "# shell-bits\n\nA sample project."
+            },
+            "tree": {
+              "entries": [
+                {
+                  "type": "blob",
+                  "name": "README.md"
+                },
+                {
+                  "type": "tree",
+                  "name": "src"
+                }
+              ]
+            }
+          },
+          {
+            "name": "odd-readme",
+            "description": "README with odd characters",
+            "isFork": false,
+            "isPrivate": false,
+            "pushedAt": "2026-08-20T00:00:00Z",
+            "homepageUrl": null,
+            "url": "https://github.com/the-khiem7/odd-readme",
+            "stargazerCount": 0,
+            "primaryLanguage": {
+              "color": "#3178c6",
+              "name": "TypeScript"
+            },
+            "latestRelease": null,
+            "readme": {
+              "text": "# Odd éè 🚀 中文\r\nline with ctrl \u0001\u0007 char\r\n<script>alert(1)</script> & \"quotes\""
+            },
+            "tree": {
+              "entries": [
+                {
+                  "type": "blob",
+                  "name": "README.md"
+                },
+                {
+                  "type": "tree",
+                  "name": "src"
+                }
+              ]
+            }
+          }
+        ],
+        "pageInfo": {
+          "hasNextPage": true,
+          "endCursor": "c1"
+        }
+      }
+    }
+  }
+}

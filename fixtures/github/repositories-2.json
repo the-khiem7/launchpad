@@ -1,0 +1,115 @@
+{
+  "data": {
+    "repositoryOwner": {
+      "repositories": {
+        "nodes": [
+          {
+            "name": "icon-logo",
+            "description": "Has a logo file instead of an icon file",
+            "isFork": false,
+            "isPrivate": false,
+            "pushedAt": "2026-07-01T00:00:00Z",
+            "homepageUrl": null,
+            "url": "https://github.com/the-khiem7/icon-logo",
+            "stargazerCount": 0,
+            "primaryLanguage": {
+              "color": "#3178c6",
+              "name": "TypeScript"
+            },
+            "latestRelease": null,
+            "readme": {
+              "text": "# icon-logo\n\nA sample project."
+            },
+            "tree": {
+              "entries": [
+                {
+                  "type": "blob",
+                  "name": "logo.png"
+                }
+              ]
+            }
+          },
+          {
+            "name": "dir-named-icon",
+            "description": "A directory named icon is not an icon file",
+            "isFork": false,
+            "isPrivate": false,
+            "pushedAt": "2026-06-01T00:00:00Z",
+            "homepageUrl": null,
+            "url": "https://github.com/the-khiem7/dir-named-icon",
+            "stargazerCount": 0,
+            "primaryLanguage": {
+              "color": "#3178c6",
+              "name": "TypeScript"
+            },
+            "latestRelease": null,
+            "readme": {
+              "text": "# dir-named-icon\n\nA sample project."
+            },
+            "tree": {
+              "entries": [
+                {
+                  "type": "tree",
+                  "name": "icon.svg"
+                }
+              ]
+            }
+          },
+          {
+            "name": "no-readme",
+            "description": "Repository without a README",
+            "isFork": false,
+            "isPrivate": false,
+            "pushedAt": "2026-05-01T00:00:00Z",
+            "homepageUrl": null,
+            "url": "https://github.com/the-khiem7/no-readme",
+            "stargazerCount": 0,
+            "primaryLanguage": {
+              "color": "#3178c6",
+              "name": "TypeScript"
+            },
+            "latestRelease": null,
+            "readme": null,
+            "tree": {
+              "entries": []
+            }
+          },
+          {
+            "name": "long-readme",
+            "description": "README longer than the stored start",
+            "isFork": false,
+            "isPrivate": false,
+            "pushedAt": "2026-04-01T00:00:00Z",
+            "homepageUrl": "",
+            "url": "https://github.com/the-khiem7/long-readme",
+            "stargazerCount": 0,
+            "primaryLanguage": {
+              "color": "#00ADD8",
+              "name": "Go"
+            },
+            "latestRelease": null,
+            "readme": {
+              "text": "word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word word "
+            },
+            "tree": {
+              "entries": [
+                {
+                  "type": "blob",
+                  "name": "README.md"
+                },
+                {
+                  "type": "tree",
+                  "name": "src"
+                }
+              ]
+            }
+          }
+        ],
+        "pageInfo": {
+          "hasNextPage": false,
+          "endCursor": null
+        }
+      }
+    }
+  }
+}

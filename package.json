@@ -1,0 +1,19 @@
+{
+  "name": "launchpad",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "fetch": "tsx scripts/fetch-repos.ts",
+    "test": "tsx --test test/*.test.ts config/*.test.ts"
+  },
+  "dependencies": {
+    "@types/node": "^26.6.12",
+    "astro": "^7.5.2",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2"
+  }
+}

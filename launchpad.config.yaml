@@ -1,0 +1,76 @@
+# Launchpad configuration. Edit this file by hand; it is plain text.
+# Lines starting with # are notes and are ignored. Keep the indentation (2 spaces) as it is.
+# After editing, check it with:  node config/check.ts
+# Repository names below are the repo slug, exactly as in the GitHub address.
+
+# Category used for a repository that no rule in config/rules.yaml matches
+# and that has no category of its own under "overrides".
+default_category: other
+
+# The groups shown in the drawer, in the order given by "order" (smallest first).
+#   id     short lowercase name, used elsewhere in this file (letters, digits, dashes)
+#   title  the heading people see
+#   blurb  one short line under the heading
+#   icon   the glyph name for the category tab (a simple word such as grid, globe, book)
+#   order  a number; sets the position, must not repeat
+categories:
+  - id: apps
+    title: Apps and tools
+    blurb: Programs you can run, from small utilities to full apps.
+    icon: grid
+    order: 1
+  - id: web
+    title: Web
+    blurb: Websites, web apps and front-end work.
+    icon: globe
+    order: 2
+  - id: libraries
+    title: Libraries
+    blurb: Reusable code, packages and SDKs.
+    icon: box
+    order: 3
+  - id: data
+    title: Data and AI
+    blurb: Data analysis, models and notebooks.
+    icon: chart
+    order: 4
+  - id: cloud
+    title: Cloud and ops
+    blurb: Infrastructure, deployment and automation.
+    icon: cloud
+    order: 5
+  - id: learning
+    title: Learning and experiments
+    blurb: Courses, exercises, prototypes and trials.
+    icon: flask
+    order: 6
+  - id: docs
+    title: Docs and notes
+    blurb: Writing, notes and reference material.
+    icon: file-text
+    order: 7
+  - id: other
+    title: Other
+    blurb: Everything that does not fit elsewhere.
+    icon: dots
+    order: 8
+
+# The Featured row at the top of the page, in this order.
+# Use repo names. A pinned repository must not also be hidden.
+pinned: [irys]
+
+# Repositories to leave out of the site entirely (a short list of names).
+# The same can be done per repo with "hidden: true" under overrides.
+hidden: []
+
+# Changes for single repositories. The key is the repo name.
+# Every field is optional:
+#   name      the title to show instead of the repo name
+#   category  an id from the categories above; beats the automatic rules
+#   hidden    true to leave this repo out
+#   icon      a glyph name to use instead of the icon from the repo
+overrides:
+  irys:
+    name: IRYS
+    category: apps
+    icon: eye

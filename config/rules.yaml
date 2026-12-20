@@ -1,0 +1,51 @@
+# Rules that choose a category for a repository when the owner has not set one
+# under "overrides" in launchpad.config.yaml.
+#
+# How it works: rules are tried from top to bottom, and the FIRST rule that matches wins.
+# Put narrow rules above broad ones. A rule matches when any word listed under
+#   name         appears as a whole word in the repo name   (confidence: high)
+#   description  appears as a whole word in the description (confidence: medium)
+#   language     equals the main language                   (confidence: medium)
+# Upper/lower case is ignored, and "-" and "_" count as spaces, so "web" matches "my-web-app"
+# but not "webhook". With no match, the default category is used (confidence: low).
+
+rules:
+  - id: learning-name
+    category: learning
+    name: [learn, learning, tutorial, course, exercise, exercises, practice, playground, sandbox, demo, experiment, kata, workshop, lab, test]
+    description: [tutorial, course, exercises, learning, experiment, practice, prototype, playground]
+
+  - id: docs-name
+    category: docs
+    name: [docs, notes, wiki, handbook, guide, cheatsheet, blog, resume, cv, awesome]
+    description: [notes, documentation, handbook, guide, cheatsheet, writing, blog]
+    language: [Markdown, TeX]
+
+  - id: cloud-name
+    category: cloud
+    name: [terraform, cdk, aws, azure, gcp, k8s, kubernetes, helm, docker, ansible, deploy, infra, ci, pipeline]
+    description: [terraform, cloudformation, kubernetes, docker, aws, azure, deployment, infrastructure, pipeline, serverless]
+    language: [HCL, Dockerfile]
+
+  - id: data-name
+    category: data
+    name: [data, ml, ai, model, models, notebook, dataset, analysis, llm, nlp]
+    description: [data, machine, learning, model, dataset, notebook, analysis, neural, llm, prediction]
+    language: [Jupyter Notebook, R]
+
+  - id: libraries-name
+    category: libraries
+    name: [lib, library, sdk, package, utils, toolkit, core, kit, plugin]
+    description: [library, sdk, package, module, plugin, utilities, framework, wrapper, bindings]
+
+  - id: web-name
+    category: web
+    name: [web, website, site, frontend, landing, portfolio, page, react, vue, svelte, next]
+    description: [website, frontend, webapp, react, vue, svelte, browser, landing, portfolio, css]
+    language: [HTML, CSS, SCSS, Vue, Svelte]
+
+  - id: apps-name
+    category: apps
+    name: [app, tool, tools, cli, desktop, manager, tracker, viewer, editor, bot, game]
+    description: [app, application, cli, command, desktop, tool, utility, tracker, viewer, editor, bot, game, mobile]
+    language: [Swift, Kotlin, Dart, Rust, Go, C, Shell, PowerShell]

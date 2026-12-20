@@ -1,0 +1,16 @@
+[
+  { "name": "irys", "description": "Small desktop viewer that follows where you look", "language": "TypeScript" },
+  { "name": "pixel-notes", "description": "Personal notes and cheatsheets about image formats", "language": "Markdown" },
+  { "name": "tiny-router", "description": "A tiny routing library for browser apps", "language": "TypeScript" },
+  { "name": "sample-landing", "description": "Landing page for a made-up product", "language": "HTML" },
+  { "name": "terraform-playground", "description": "Terraform modules for a small test stack", "language": "HCL" },
+  { "name": "aws-deploy-scripts", "description": "Deployment pipeline for a static bucket", "language": "Shell" },
+  { "name": "react-tutorial-steps", "description": "Step by step React course exercises", "language": "JavaScript" },
+  { "name": "sales-forecast", "description": "Notebook that predicts monthly sales from a dataset", "language": "Jupyter Notebook" },
+  { "name": "color-kit", "description": "Utilities for parsing and mixing colors", "language": "Rust" },
+  { "name": "budget-cli", "description": "Command line expense tracker", "language": "Go" },
+  { "name": "garden-journal", "description": "Weekly gardening log", "language": null },
+  { "name": "misc-bits", "description": "Odds and ends", "language": "Lua" },
+  { "name": "webhook-relay", "description": "Forwards payloads between two endpoints", "language": "Python" },
+  { "name": "puzzle-game", "description": "A small tile puzzle for the browser", "language": "TypeScript" }
+]

@@ -37,9 +37,10 @@ test('workflow: valid YAML with the intended triggers, permissions and jobs', ()
   assert.ok(!/secrets\.(?!GITHUB_TOKEN)/.test(text), 'only the built-in token is used');
 });
 
-test('vercel.json: parses, builds into dist with the wrapper', () => {
+test('vercel.json: Astro preset, build runs the wrapper', () => {
   const v = JSON.parse(readFileSync(join(ROOT, 'vercel.json'), 'utf8'));
-  assert.equal(v.outputDirectory, 'dist');
+  assert.equal(v.framework, 'astro');
+  assert.equal(v.outputDirectory, undefined, 'the preset already outputs dist');
   assert.equal(v.buildCommand, 'node scripts/vercel-build.mjs');
   assert.equal(v.trailingSlash, true);
 });

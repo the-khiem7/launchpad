@@ -38,7 +38,7 @@ Actions are referenced by major version tag (`@v4`). For stricter supply-chain c
 
 ## Turn on Vercel (optional)
 
-1. Import the repository in Vercel. The settings come from `vercel.json`: install `npm ci`, build `node scripts/vercel-build.mjs`, output `dist`.
+1. Import the repository in Vercel. Vercel detects Astro from `vercel.json` (framework preset: install from the lockfile, output `dist`). The only override is the build command `node scripts/vercel-build.mjs`, which runs the data fetch and then the build with base `/`.
 2. Add one environment variable to the project: `GITHUB_TOKEN`, a read-only token that can read public repository data (a fine-grained token with no extra permissions is enough).
 3. Deploy. Vercel rebuilds only when a commit arrives, so its data is as old as the last commit.
 

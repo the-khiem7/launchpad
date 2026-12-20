@@ -4,10 +4,10 @@ import AppIcon from './AppIcon.astro';
 import type { SiteRepo } from '../lib/site-data.ts';
 import { repoHref } from '../lib/paths.ts';
 
-interface Props { repo: SiteRepo; base: string; size?: number }
-const { repo, base, size } = Astro.props;
+interface Props { repo: SiteRepo; base: string; size?: number; /** Name the icon for the shared-element morph to the store page. Once per slug per page. */ morph?: boolean }
+const { repo, base, size, morph = false } = Astro.props;
 ---
 <a class="tile" href={repoHref(base, repo.slug)} data-slug={repo.slug} title={repo.language ? `${repo.name} (${repo.language})` : repo.name}>
-  <AppIcon repo={repo} size={size} />
+  {morph ? <span class="ti" transition:name={`icon-${repo.slug}`}><AppIcon repo={repo} size={size} /></span> : <AppIcon repo={repo} size={size} />}
   <span class="nm">{repo.language && <span class="dot" style={`background:${repo.languageColor ?? 'var(--muted)'}`}></span>}<span class="t">{repo.name}</span></span>
 </a>

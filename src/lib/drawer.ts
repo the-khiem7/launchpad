@@ -13,6 +13,13 @@ export interface Item {
   a: 0 | 1;        // has release
   w: 0 | 1;        // has website
   t: number;       // pushedAt, ms since epoch
+  // Used by the phone sheet only (see sheet.ts); all optional.
+  s?: number;      // stars
+  u?: string;      // repository address
+  rl?: string;     // latest release address
+  rt?: string;     // latest release tag
+  h?: string;      // website
+  k?: string;      // clone command
 }
 
 export interface State { q: string; cat: string; rel: boolean; web: boolean; recent: boolean; lang: string }
@@ -21,6 +28,21 @@ export const DAY_MS = 86_400_000;
 export const RECENT_DAYS = 30;
 
 export const emptyState = (): State => ({ q: '', cat: 'all', rel: false, web: false, recent: false, lang: '' });
+
+/** Read a saved state back; anything unexpected falls back to the empty value for that field. */
+export function parseState(raw: string | null | undefined): State | null {
+  if (!raw) return null;
+  let o: any;
+  try { o = JSON.parse(raw); } catch { return null; }
+  if (!o || typeof o !== 'object') return null;
+  const d = emptyState();
+  return {
+    q: typeof o.q === 'string' ? o.q.slice(0, 200) : d.q,
+    cat: typeof o.cat === 'string' ? o.cat : d.cat,
+    rel: o.rel === true, web: o.web === true, recent: o.recent === true,
+    lang: typeof o.lang === 'string' ? o.lang : d.lang,
+  };
+}
 
 export function activeFilterCount(s: State): number {
   return Number(s.rel) + Number(s.web) + Number(s.recent) + Number(!!s.lang);
@@ -82,6 +104,26 @@ interface Ctx {
 
 let ctx: Ctx | null = null;
 let bound = false;
+let calls = 0;
+let traversing = false;
+const SAVE_KEY = 'launchpad-drawer';
+
+/** Saved search and filters come back only when the visitor arrives by the back or forward button. */
+function takeSaved(): State | null {
+  const first = calls++ === 0;
+  let back = traversing;
+  traversing = false;
+  if (first) {
+    const nav = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
+    back = back || nav?.type === 'back_forward';
+  }
+  if (!back) return null;
+  try { return parseState(sessionStorage.getItem(SAVE_KEY)); } catch { return null; }
+}
+
+function save(s: State): void {
+  try { sessionStorage.setItem(SAVE_KEY, JSON.stringify(s)); } catch { /* storage may be blocked */ }
+}
 
 export function initDrawer(): void {
   const root = document.getElementById('drawer');
@@ -91,9 +133,15 @@ export function initDrawer(): void {
   const items: Item[] = JSON.parse(raw);
   const search = createSearch(items);
   const state = emptyState();
+  const saved = takeSaved();
+  if (saved) Object.assign(state, saved);
+  else {
+    const q = new URLSearchParams(location.search).get('q');
+    if (q) state.q = q.slice(0, 200);
+  }
 
   const input = root.querySelector<HTMLInputElement>('#q')!;
-  const tabs = [...root.querySelectorAll<HTMLButtonElement>('[data-cat]')];
+  const tabs = [...root.querySelectorAll<HTMLButtonElement>('button.tab[data-cat]')];
   const chips = [...root.querySelectorAll<HTMLButtonElement>('[data-chip]')];
   const langBtn = root.querySelector<HTMLButtonElement>('[data-lang-btn]')!;
   const langLabel = langBtn.querySelector<HTMLElement>('.lbl')!;
@@ -120,6 +168,8 @@ export function initDrawer(): void {
     return was;
   };
 
+  input.value = state.q;
+
   const render = () => {
     const vis = visibleSlugs(items, state, search);
     for (const t of tiles) t.hidden = !vis.has(t.dataset.slug!);
@@ -141,6 +191,7 @@ export function initDrawer(): void {
     emptyQ.textContent = state.q.trim() ? ` for “${state.q.trim()}”` : '';
     live.textContent = countText(vis.size, total, !!state.q.trim() || state.cat !== 'all' || n > 0);
     if (first) { first = false; live.textContent = ''; }
+    save(state);
   };
 
   input.addEventListener('input', () => { state.q = input.value; render(); });
@@ -184,7 +235,11 @@ export function initDrawer(): void {
 
   ctx = { root, input, focusHint: root.querySelector('.search .key'), items, state, render, closeMenus };
   render();
-  if (!bound) { bound = true; bindGlobalKeys(); }
+  if (!bound) {
+    bound = true;
+    bindGlobalKeys();
+    document.addEventListener('astro:before-preparation', (e) => { traversing = (e as any).navigationType === 'traverse'; });
+  }
 }
 
 function visibleTiles(root: HTMLElement): HTMLElement[] {

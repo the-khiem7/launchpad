@@ -1,0 +1,104 @@
+---
+// Store view: one page per shown repository at <base>r/<slug>/.
+// Data is read at build time. Everything shown is text and is escaped by the template; no raw HTML is injected.
+import Layout from '../../layouts/Layout.astro';
+import IconSprite from '../../components/IconSprite.astro';
+import AppIcon from '../../components/AppIcon.astro';
+import ThemeToggle from '../../components/ThemeToggle.astro';
+import { loadSiteData, type SiteRepo } from '../../lib/site-data.ts';
+import { normalizeBase } from '../../lib/paths.ts';
+import { storeFacts, storeMeta, storePaths, starsText } from '../../lib/store.ts';
+import '../../styles/store.css';
+
+export function getStaticPaths() {
+  const repos = loadSiteData().repos;
+  const byParam = new Map(repos.map((r) => [r.slug, r]));
+  return storePaths(repos).map((p) => ({ params: p.params, props: { repo: byParam.get(p.params.slug)! } }));
+}
+
+interface Props { repo: SiteRepo }
+const { repo } = Astro.props;
+const base = normalizeBase(import.meta.env.BASE_URL);
+const f = storeFacts(repo);
+const meta = storeMeta(repo, base, Astro.site);
+const dot = repo.languageColor ?? 'var(--muted)';
+---
+<Layout transitions title={meta.title} description={meta.description} bodyClass="store-body">
+  <Fragment slot="head">
+    <link rel="canonical" href={meta.canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Launchpad" />
+    <meta property="og:title" content={meta.title} />
+    <meta property="og:description" content={meta.description} />
+    <meta property="og:url" content={meta.canonical} />
+    <meta name="twitter:card" content="summary" />
+  </Fragment>
+  <IconSprite repos={[repo]} />
+  <div class="store-page z">
+    <header class="store-top">
+      <a class="back glass pill" href={base} data-back><span aria-hidden="true">←</span> Launchpad</a>
+      <span class="crumb muted" aria-hidden="true">/ r / {repo.slug}</span>
+      <form class="search glass pill" action={base} role="search" autocomplete="off">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6"/><path d="M13 13l5 5"/></svg>
+        <label class="sr-only" for="sq">Search repositories</label>
+        <input id="sq" name="q" type="search" placeholder="Search" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" />
+      </form>
+      <ThemeToggle />
+    </header>
+
+    <main class="store" id="store">
+      <section class="hero glass r30" aria-labelledby="store-title">
+        <span class="hero-icon" transition:name={`icon-${repo.slug}`}><AppIcon repo={repo} /></span>
+        <div class="hero-text">
+          <h1 id="store-title" class="name">{f.name}</h1>
+          <p class="lead">{f.description}</p>
+          <p class="meta">
+            {f.language && <span class="m"><span class="dot" style={`background:${dot}`}></span>{f.language}</span>}
+            <span class="m">{starsText(f.stars)}</span>
+            <span class="m soft">Updated {f.updatedAgo}</span>
+          </p>
+          <div class="actions">
+            {f.release && <a class="btn pri" href={f.release.url} target="_blank" rel="noopener noreferrer"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M6 9l4 4 4-4M4 17h12"/></svg>{f.release.tag ? `Download ${f.release.tag}` : 'Download'}</a>}
+            {f.repoUrl && <a class="btn glass" href={f.repoUrl} target="_blank" rel="noopener noreferrer">Open repo</a>}
+            {f.homepage && <a class="btn glass" href={f.homepage} target="_blank" rel="noopener noreferrer">Website</a>}
+            {f.clone && <button type="button" class="btn glass js-only" data-copy={f.clone}>Copy clone</button>}
+          </div>
+          <p class="copied" role="status" aria-live="polite" data-copy-status></p>
+        </div>
+      </section>
+
+      <aside class="side" aria-label="Facts">
+        <section class="facts glass r24">
+          <dl>
+            <div class="row2"><dt>Language</dt><dd>{f.language ? <><span class="dot" style={`background:${dot}`}></span>{f.language}</> : 'Not set'}</dd></div>
+            <div class="row2"><dt>Stars</dt><dd>{f.stars}</dd></div>
+            <div class="row2"><dt>Last update</dt><dd><time datetime={repo.pushedAt}>{f.updatedAgo}</time><span class="sub">{f.updatedDate}</span></dd></div>
+            {f.release && <div class="row2"><dt>Latest release</dt><dd><a href={f.release.url} target="_blank" rel="noopener noreferrer">{f.release.tag ?? 'Latest'}</a></dd></div>}
+          </dl>
+        </section>
+        {f.clone && (
+          <section class="clone glass r24" aria-labelledby="clone-h">
+            <h2 id="clone-h">Clone</h2>
+            <label class="sr-only" for="clone-cmd">Clone command</label>
+            <input id="clone-cmd" class="cmd" type="text" readonly value={f.clone} onfocus="this.select()" spellcheck="false" />
+          </section>
+        )}
+      </aside>
+
+      <section class="readme glass r24" id="readme" aria-labelledby="readme-h">
+        <h2 id="readme-h">README</h2>
+        {f.readme.length === 0
+          ? <p class="rp soft">{repo.readmeStart.trim() ? 'The start of the README is layout and images only, so there is no text to show here.' : 'No README text is stored for this repository.'}</p>
+          : f.readme.map((b) => b.kind === 'h'
+            ? <h3 class="rh">{b.text}</h3>
+            : b.kind === 'pre'
+              ? <pre class="rpre"><code>{b.text}</code></pre>
+              : <p class="rp">{b.text}</p>)}
+        {(f.readmeCut || (f.readme.length === 0 && repo.readmeStart.trim())) && f.repoUrl && <p class="more"><a href={`${f.repoUrl.replace(/\/$/, '')}#readme`} target="_blank" rel="noopener noreferrer">Read the full README on GitHub</a></p>}
+      </section>
+    </main>
+  </div>
+  <script>
+    import '../../lib/store-client.ts';
+  </script>
+</Layout>

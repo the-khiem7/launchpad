@@ -5,8 +5,10 @@ import Layout from '../layouts/Layout.astro';
 import IconSprite from '../components/IconSprite.astro';
 import ThemeToggle from '../components/ThemeToggle.astro';
 import Tile from '../components/Tile.astro';
+import Sheet from '../components/Sheet.astro';
 import { loadSiteData } from '../lib/site-data.ts';
 import { normalizeBase } from '../lib/paths.ts';
+import { releaseTag, safeHttpUrl, cloneCommand } from '../lib/store.ts';
 import type { Item } from '../lib/drawer.ts';
 import '../styles/drawer.css';
 
@@ -21,11 +23,13 @@ const items: Item[] = data.repos.map((r) => ({
   i: r.slug, n: r.name, r: r.repoName, d: r.description, l: r.language ?? '',
   c: catTitle.get(r.category) ?? '', g: r.category,
   a: r.releaseUrl ? 1 : 0, w: r.homepage ? 1 : 0, t: Date.parse(r.pushedAt) || 0,
+  s: r.stars, u: safeHttpUrl(r.url) ?? undefined, rl: safeHttpUrl(r.releaseUrl) ?? undefined, rt: releaseTag(r.releaseUrl) ?? undefined,
+  h: safeHttpUrl(r.homepage) ?? undefined, k: cloneCommand(r.cloneUrl) ?? undefined,
 }));
 // "<" is escaped so no repo text can close the script tag.
 const json = JSON.stringify(items).replace(/</g, '\\u003c');
 ---
-<Layout title="Launchpad" description={`My ${data.repos.length} public repositories as a small app drawer.`}>
+<Layout transitions title="Launchpad" description={`My ${data.repos.length} public repositories as a small app drawer.`}>
   <IconSprite repos={data.repos} />
   <div id="drawer" class="drawer z">
     <div class="bar">
@@ -80,7 +84,7 @@ const json = JSON.stringify(items).replace(/</g, '\\u003c');
           <section class="group glass-md r24" data-cat={g.cat.id} aria-labelledby={`h-${g.cat.id}`}>
             <h2 class="h-group" id={`h-${g.cat.id}`}>{g.cat.title}<span class="count">{g.repos.length}</span></h2>
             <div class="grid">
-              {g.repos.map((r) => <Tile repo={r} base={base} />)}
+              {g.repos.map((r) => <Tile repo={r} base={base} morph />)}
             </div>
           </section>
         ))}
@@ -96,10 +100,14 @@ const json = JSON.stringify(items).replace(/</g, '\\u003c');
     <footer class="foot"><ThemeToggle /></footer>
     <p id="live" class="sr-only" role="status" aria-live="polite"></p>
   </div>
+  <Sheet />
   <script type="application/json" id="lp-data" set:html={json} />
   <script>
     import { initDrawer } from '../lib/drawer.ts';
-    initDrawer();
-    document.addEventListener('astro:after-swap', initDrawer);
+    import { initSheet } from '../lib/sheet.ts';
+    import '../lib/store-client.ts';
+    const start = () => { initDrawer(); initSheet(); };
+    start();
+    document.addEventListener('astro:after-swap', start);
   </script>
 </Layout>

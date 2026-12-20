@@ -32,6 +32,7 @@ const base = normalizeBase(import.meta.env.BASE_URL);
           try { t = localStorage.getItem('launchpad-theme'); } catch (e) {}
           if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
           document.documentElement.dataset.theme = t;
+          document.documentElement.classList.add('js');
         }
         apply();
         document.addEventListener('astro:after-swap', apply);
@@ -44,6 +45,7 @@ const base = normalizeBase(import.meta.env.BASE_URL);
         });
       })();
     </script>
+    <slot name="head" />
     {transitions && <ClientRouter />}
   </head>
   <body class={bodyClass}>

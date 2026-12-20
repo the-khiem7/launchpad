@@ -1,0 +1,28 @@
+---
+// Empty bottom sheet shell for the phone. src/lib/sheet.ts fills it from the drawer's inline index.
+// Without JavaScript it stays hidden and the icons are ordinary links to the store pages.
+import { normalizeBase } from '../lib/paths.ts';
+import '../styles/store.css';
+import '../styles/sheet.css';
+const base = normalizeBase(import.meta.env.BASE_URL);
+---
+<div id="sheet" class="sheet" data-base={base} hidden>
+  <div class="sheet-scrim" data-sheet-close></div>
+  <div class="sheet-panel" role="dialog" aria-modal="true" aria-labelledby="sheet-title" tabindex="-1" data-mode="half">
+    <div class="sheet-grab">
+      <button type="button" class="sheet-handle" aria-label="Expand to the full page"><i aria-hidden="true"></i></button>
+      <div class="sheet-bar" hidden>
+        <button type="button" class="back glass pill" data-sheet-collapse>
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5l4 4 4-4"/></svg>
+          Close
+        </button>
+        <span class="crumb muted" data-crumb aria-hidden="true"></span>
+      </div>
+    </div>
+    <button type="button" class="sheet-x" data-sheet-close>Close</button>
+    <div class="sheet-body">
+      <div class="sheet-half" data-half></div>
+      <div class="sheet-full store" data-full hidden></div>
+    </div>
+  </div>
+</div>

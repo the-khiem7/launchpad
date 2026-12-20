@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Launchpad brand pictures</title>
+<!-- Source of assets/banner*.webp, banner-social*.png, mark.webp and how-it-works*.webp.
+     Render from the repository root: fd render assets/source/brand.html --root assets/source --out assets
+     Signature: (1) concept: a launcher, a pad of app tiles lit from behind; (2) shape: squircle tiles and wide rounded
+     frosted panels, one bright dot rising from a 3x3 grid as the mark; (3) type: system UI sans, bold tight names, regular body;
+     (4) palette: ink-blue, violet and a pale warm glow behind glass, restrained jewel tile colors; (5) presentation: floating
+     glass panels with a light inner edge on a soft gradient ground; (6) not: outlines, cartoon colors, letter tiles, emoji. -->
+<script src="shared.js"></script>
+<link rel="stylesheet" href="shared.css">
+<style>
+  .mk { width: 100%; height: 100%; display: block; }
+  .row { display: flex; align-items: center; }
+  .wm { font-size: 76px; line-height: 1; }
+  .tag { font-size: 24px; line-height: 1.35; max-width: 560px; margin-top: 14px; }
+  .pad { position: absolute; right: 56px; top: 50%; transform: translateY(-50%); padding: 26px; width: 440px; }
+  .pill { height: 46px; border-radius: 23px; padding: 0 18px; display: flex; align-items: center; gap: 10px; font-size: 17px; color: var(--muted);
+    background: var(--glass); border: 1px solid var(--glass-line); backdrop-filter: blur(20px); }
+  .pill svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+  .grid3 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px 12px; margin-top: 20px; justify-items: center; }
+  .cell { font-size: 14px; color: var(--muted); text-align: center; }
+  .cell .tile { margin: 0 auto 7px; }
+  .step { position: absolute; padding: 20px 22px; width: 250px; height: 190px; top: 50px; }
+  .step h3 { margin: 12px 0 6px; font-size: 22px; letter-spacing: -.01em; }
+  .step p { margin: 0; font-size: 16px; line-height: 1.4; color: var(--muted); }
+  .step .tile { width: 48px; height: 48px; border-radius: 13px; }
+  .step .tile svg { width: 26px; height: 26px; }
+  .arrow { position: absolute; top: 133px; width: 52px; height: 24px; color: var(--accent); }
+  .arrow svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  @supports not (backdrop-filter: blur(1px)) { .glass, .pill { background: var(--paper); } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="mg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7f9cff"/><stop offset="1" stop-color="#5a3fc0"/></linearGradient>
+    <radialGradient id="glow"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+  </defs>
+  <symbol id="lp-mark" viewBox="0 0 96 96">
+    <rect x="4" y="4" width="88" height="88" rx="24" fill="url(#mg)"/>
+    <rect x="4.75" y="4.75" width="86.5" height="86.5" rx="23.5" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.5"/>
+    <g fill="#fff" fill-opacity=".62">
+      <circle cx="28" cy="32" r="6"/><circle cx="48" cy="32" r="6"/>
+      <circle cx="28" cy="52" r="6"/><circle cx="48" cy="52" r="6"/><circle cx="68" cy="52" r="6"/>
+      <circle cx="28" cy="72" r="6"/><circle cx="48" cy="72" r="6"/><circle cx="68" cy="72" r="6"/>
+    </g>
+    <circle cx="68" cy="30" r="17" fill="url(#glow)"/>
+    <circle cx="68" cy="30" r="8" fill="#fff"/>
+  </symbol>
+  <symbol id="i-term" viewBox="0 0 24 24"><path d="M4 17l6-6-6-6M12 19h8"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M4 6l2 2 3-3M4 14l2 2 3-3M13 7h7M13 15h7"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M6 20v-8M12 20V5M18 20V9"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M3 5h7a3 3 0 0 1 2 1v14a3 3 0 0 0-2-1H3zM21 5h-7a3 3 0 0 0-2 1v14a3 3 0 0 1 2-1h7z"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+  <symbol id="i-cube" viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12L4 7.5"/></symbol>
+  <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V6l10-2v12"/><circle cx="6" cy="18" r="3"/><circle cx="16" cy="16" r="3"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></symbol>
+  <symbol id="i-cfg" viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h14"/><circle cx="9" cy="7" r="2" fill="var(--paper)"/><circle cx="15" cy="12" r="2" fill="var(--paper)"/><circle cx="8" cy="17" r="2" fill="var(--paper)"/></symbol>
+</svg>
+
+<div class="sheet">
+
+<!-- README banner -->
+<div class="item" id="banner" style="width:1200px; height:420px">
+  <div style="position:absolute; left:64px; top:50%; transform:translateY(-50%)">
+    <div class="row" style="gap:22px"><div style="width:84px; height:84px"><svg class="mk"><use href="#lp-mark"/></svg></div><div class="wm name">Launchpad</div></div>
+    <div class="tag sub">Browse every public repository like apps on a phone: pick a category, type a few letters, tap.</div>
+  </div>
+  <div class="pad glass">
+    <div class="pill"><svg><use href="#i-search"/></svg>Search repositories</div>
+    <div class="grid3">
+      <div class="cell"><div class="tile t-slate"><svg><use href="#i-term"/></svg></div>Tools</div>
+      <div class="cell"><div class="tile t-green"><svg><use href="#i-list"/></svg></div>Tasks</div>
+      <div class="cell"><div class="tile t-violet"><svg><use href="#i-eye"/></svg></div>Viewer</div>
+      <div class="cell"><div class="tile t-blue"><svg><use href="#i-globe"/></svg></div>Web</div>
+      <div class="cell"><div class="tile t-amber"><svg><use href="#i-key"/></svg></div>Vault</div>
+      <div class="cell"><div class="tile t-teal"><svg><use href="#i-chart"/></svg></div>Charts</div>
+      <div class="cell"><div class="tile t-rose"><svg><use href="#i-music"/></svg></div>Music</div>
+      <div class="cell"><div class="tile t-slate"><svg><use href="#i-cube"/></svg></div>Games</div>
+    </div>
+  </div>
+</div>
+
+<!-- GitHub social preview -->
+<div class="item" id="banner-social" data-social style="width:640px; height:320px">
+  <div style="position:absolute; left:56px; top:50%; transform:translateY(-50%)">
+    <div style="width:88px; height:88px"><svg class="mk"><use href="#lp-mark"/></svg></div>
+    <div class="name" style="font-size:60px; line-height:1; margin-top:20px">Launchpad</div>
+  </div>
+  <div class="glass" style="position:absolute; right:-30px; top:50px; width:290px; height:300px; padding:26px 56px 0 26px; border-radius:30px" data-bleed>
+    <div style="display:grid; grid-template-columns:repeat(2, 68px); gap:18px">
+      <div class="tile t-violet" style="width:68px;height:68px"><svg><use href="#i-eye"/></svg></div>
+      <div class="tile t-green" style="width:68px;height:68px"><svg><use href="#i-list"/></svg></div>
+      <div class="tile t-slate" style="width:68px;height:68px"><svg><use href="#i-term"/></svg></div>
+      <div class="tile t-amber" style="width:68px;height:68px"><svg><use href="#i-key"/></svg></div>
+    </div>
+  </div>
+</div>
+
+<!-- Mark -->
+<div class="item" id="mark" data-finish="transparent" style="width:128px; height:128px; background:none"><svg class="mk"><use href="#lp-mark"/></svg></div>
+
+<!-- How it works -->
+<div class="item" id="how-it-works" style="width:1200px; height:290px">
+  <div class="step glass" style="left:40px"><div class="tile t-slate"><svg><use href="#i-cube"/></svg></div><h3>Your repositories</h3><p>Public, not a fork, with a description.</p></div>
+  <div class="arrow" style="left:296px"><svg viewBox="0 0 52 24"><path d="M2 12h44M36 4l10 8-10 8"/></svg></div>
+  <div class="step glass" style="left:362px"><div class="tile t-violet"><svg><use href="#i-cfg"/></svg></div><h3>Build</h3><p>Reads GitHub and your config file.</p></div>
+  <div class="arrow" style="left:618px"><svg viewBox="0 0 52 24"><path d="M2 12h44M36 4l10 8-10 8"/></svg></div>
+  <div class="step glass" style="left:684px"><div class="tile t-blue"><svg><use href="#i-globe"/></svg></div><h3>Static site</h3><p>Plain pages. No server, no token.</p></div>
+  <div class="arrow" style="left:940px"><svg viewBox="0 0 52 24"><path d="M2 12h44M36 4l10 8-10 8"/></svg></div>
+  <div class="step glass" style="left:1006px; width:154px; padding:20px 18px"><div class="tile t-green"><svg><use href="#i-down"/></svg></div><h3>Open</h3><p>Repo, release, clone.</p></div>
+</div>
+
+</div>
+</body>
+</html>

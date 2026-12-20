@@ -1,0 +1,57 @@
+name: Pages
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      LAUNCHPAD_LIVE: 'yes'
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      PUBLIC_BASE: /launchpad/
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Restore repository detail cache
+        uses: actions/cache@v4
+        with:
+          path: .cache/github
+          key: github-details-${{ github.run_id }}
+          restore-keys: |
+            github-details-
+      - name: Fetch repositories
+        run: npm run fetch
+      - run: npm test
+      - run: npm run build
+      - run: npm run check:links
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

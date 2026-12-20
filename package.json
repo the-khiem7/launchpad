@@ -3,11 +3,15 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
     "fetch": "tsx scripts/fetch-repos.ts",
+    "check:links": "node scripts/check-links.mjs",
     "test": "tsx --test test/*.test.ts config/*.test.ts"
   },
   "dependencies": {
@@ -16,5 +20,8 @@
     "minisearch": "^7.2.0",
     "tsx": "^4.23.16",
     "typescript": "^7.1.2"
+  },
+  "devDependencies": {
+    "yaml": "^2.9.1"
   }
 }

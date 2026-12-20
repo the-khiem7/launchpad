@@ -1,6 +1,8 @@
 import { defineConfig } from 'astro/config';
+import { normalizeBase } from './src/lib/paths.ts';
 
-// Base path comes from PUBLIC_BASE (for project pages); default is the site root.
+// Base path comes from PUBLIC_BASE: /launchpad/ on GitHub Pages, / on Vercel and locally.
+// normalizeBase makes it start and end with "/", the same rule the page links use.
 export default defineConfig({
-  base: process.env.PUBLIC_BASE ?? '/',
+  base: normalizeBase(process.env.PUBLIC_BASE),
 });

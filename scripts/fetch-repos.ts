@@ -5,8 +5,9 @@
 //   npm run fetch -- --fixture fixtures/github --dry-run   print counts only, write nothing
 //   LAUNCHPAD_LIVE=yes npm run fetch             live read-only GitHub GraphQL calls
 //
-// Live mode refuses to run unless LAUNCHPAD_LIVE=yes. Auth order: `gh auth token`
-// (read into memory at run time), then GITHUB_TOKEN, then unauthenticated. The token
+// Live mode refuses to run unless LAUNCHPAD_LIVE=yes. Auth order: env GITHUB_TOKEN,
+// then `gh auth token` (read into memory at run time), then unauthenticated. The owner login
+// comes from env LAUNCHPAD_OWNER (default the-khiem7). The token
 // is never printed or written. Only public, non-fork repos with a description are kept
 // (LPD-D4), minus the `hidden:` list in launchpad.config.yaml when that file exists.
 // Details (README start, root listing) are cached in .cache/github/ keyed by pushedAt.
@@ -19,7 +20,11 @@ import {
   type FilterCounts, type RawRepo,
 } from '../src/lib/repos.ts';
 
-const OWNER = 'the-khiem7';
+export const DEFAULT_OWNER = 'the-khiem7';
+export function resolveOwner(env: Record<string, string | undefined>): string {
+  return env.LAUNCHPAD_OWNER?.trim() || DEFAULT_OWNER;
+}
+const OWNER = resolveOwner(process.env);
 const ROOT = resolve(import.meta.dirname, '..');
 const CACHE_DIR = join(ROOT, '.cache', 'github');
 const OUT_FILE = join(ROOT, 'src', 'data', 'repos.json');
@@ -66,12 +71,15 @@ export function fixtureTransport(dir: string): Transport {
 }
 
 // ---- live transport ----
-function getToken(): string | null {
+function ghCliToken(): string | null {
   try {
-    const t = execFileSync('gh', ['auth', 'token'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
-    if (t) return t;
-  } catch { /* gh missing or not logged in */ }
-  return process.env.GITHUB_TOKEN?.trim() || null;
+    return execFileSync('gh', ['auth', 'token'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim() || null;
+  } catch { return null; /* gh missing or not logged in */ }
+}
+
+/** Token lookup order: env GITHUB_TOKEN, then the gh CLI, then none. The gh lookup is injectable for tests. */
+export function getToken(env: Record<string, string | undefined> = process.env, gh: () => string | null = ghCliToken): string | null {
+  return env.GITHUB_TOKEN?.trim() || gh() || null;
 }
 
 const LIST_FIELDS = `name description isFork isPrivate pushedAt homepageUrl url stargazerCount

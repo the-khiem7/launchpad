@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Launchpad sketches for approval (LPD-D9)</title>
+<style>
+:root{--bg:#f3f1ea;--ink:#1f2933;--muted:#566170;--card:#fbfaf5;--line:#b9b6a8;--acc:#2b62c0}
+body.dark{--bg:#14181e;--ink:#e9ecf1;--muted:#aab3c0;--card:#1b2028;--line:#444c59;--acc:#86b2ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,sans-serif}
+header,section{max-width:1280px;margin:0 auto;padding:20px 24px}
+h1{margin:0 0 4px}h2{margin:0 0 4px;border-bottom:2px solid var(--line);padding-bottom:6px}
+nav a{color:var(--acc);margin-right:16px;font-weight:600}
+button{font:inherit;padding:6px 14px;border:2px solid var(--ink);background:var(--card);color:var(--ink);border-radius:8px;cursor:pointer}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:24px;margin:16px 0}
+.v{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:14px}
+.v img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:8px}
+.phone{max-width:300px;margin:0 auto}
+.v h3{margin:0 0 8px}.v ul{margin:8px 0 0;padding-left:20px}.v li{margin:2px 0}
+.note{color:var(--muted)}
+</style></head>
+<body>
+<header>
+<h1>Launchpad: sketches for owner approval</h1>
+<p class="note">Decision LPD-D9: each sketch is approved before any UI code. Six sketches (three use cases, two variants each). Data is invented; "irys" is the only real name. Click an image to open it at full size.</p>
+<nav><a href="#u1">1 Drawer, desktop</a><a href="#u2">2 Drawer, phone</a><a href="#u3">3 Store view and sheet</a></nav>
+<p><button id="t">Switch light / dark images</button></p>
+</header>
+
+<section id="u1"><h2>1. Drawer view, desktop (1440 x 900)</h2>
+<p>Search on top with a "/" hint, a Featured dock, category tabs and filter chips, and a grouped icon grid with a language color dot.</p>
+<div class="pair">
+<div class="v"><h3>A: Group cards on one page</h3><a href="img/drawer-desktop-A.webp" data-img="drawer-desktop-A"><img data-img="drawer-desktop-A" alt="Desktop drawer variant A: search bar, Featured dock, tabs, chips, six group cards in three columns" src="img/drawer-desktop-A.webp"></a>
+<p>Search and Featured dock sit above the tabs. Each category is a card; six cards in three columns show every repository without scrolling.</p>
+<ul><li>All 16 icons and 6 group headings are visible at 1440 x 900 without scrolling.</li><li>Typing "eye" shows irys within one keystroke after "e" (list narrows on every key).</li><li>Pressing "/" focuses the search box.</li><li>Featured shows at most 5 icons; tabs and chips share one row.</li><li>Each icon shows a short name and a language color dot.</li></ul></div>
+<div class="v"><h3>B: Left rail with filters, bottom dock</h3><a href="img/drawer-desktop-B.webp" data-img="drawer-desktop-B"><img data-img="drawer-desktop-B" alt="Desktop drawer variant B: left rail with categories and filters, rows per category, Featured dock at the bottom" src="img/drawer-desktop-B.webp"></a>
+<p>Categories and filters live in a left rail with counts. The grid is one row per category. The Featured dock stays at the bottom like a phone dock.</p>
+<ul><li>Rail shows 6 categories plus All with counts; the active one is highlighted.</li><li>Filters are checkboxes in the rail: has release, has website, language, updated 30 days.</li><li>Featured dock stays visible while the grid scrolls.</li><li>Search result visible within one keystroke; "/" focuses search.</li><li>The grid area is at least 1000 px wide at 1440 px.</li></ul></div>
+</div></section>
+
+<section id="u2"><h2>2. Drawer view, phone (360 x 780)</h2>
+<p>Pinned search, category tabs that scroll sideways, a 4-column icon grid, a Featured row, and filter chips.</p>
+<div class="pair">
+<div class="v"><h3>A: Everything stacked, Featured on top</h3><div class="phone"><a href="img/drawer-phone-A.webp"><img data-img="drawer-phone-A" alt="Phone drawer variant A: search, tabs, chips, Featured row, 4-column grid" src="img/drawer-phone-A.webp"></a></div>
+<p>Search stays pinned. Tabs and chips each scroll sideways (the cut-off last item is the hint). The Featured row sits above the grid.</p>
+<ul><li>Grid has exactly 4 columns at 360 px.</li><li>No horizontal page scroll; only the tab row and chip row scroll sideways.</li><li>Search stays pinned while the grid scrolls.</li><li>Touch targets (icons, tabs, chips) are at least 44 px high.</li><li>Search result visible within one keystroke.</li></ul></div>
+<div class="v"><h3>B: Filters button, Featured dock at the bottom</h3><div class="phone"><a href="img/drawer-phone-B.webp"><img data-img="drawer-phone-B" alt="Phone drawer variant B: search with Filters button, tabs, 4-column grid, Featured dock at bottom" src="img/drawer-phone-B.webp"></a></div>
+<p>The chips fold into a "Filters" button next to the search box, which frees space for the grid. Featured is a dock fixed at the bottom within thumb reach.</p>
+<ul><li>Grid has exactly 4 columns at 360 px; about 2 more rows show than in A.</li><li>Filters button shows the active filter count; tapping it opens the four chips.</li><li>Featured dock stays fixed at the bottom with 4 icons.</li><li>No horizontal page scroll; only the tab row scrolls sideways.</li><li>Dock does not hide the last grid row (grid has bottom padding of dock height).</li></ul></div>
+</div></section>
+
+<section id="u3"><h2>3. Store view: desktop page and phone bottom sheet</h2>
+<p>One page per repository (example URL /r/irys). Actions: Download (only with a release), Open repo, Website, Copy clone. Also README start, language, stars, last update.</p>
+<div class="pair">
+<div class="v"><h3>A: Hero with side column (desktop)</h3><a href="img/store-desktop-A.webp"><img data-img="store-desktop-A" alt="Store page variant A: hero with actions, README, side column with facts and clone box" src="img/store-desktop-A.webp"></a>
+<p>Icon, title and description with the action row on the left; language, stars, last update and the clone command in a side column; README below.</p>
+<ul><li>Download is not rendered at all when the repository has no release.</li><li>Open repo and Website (only if a website is set) each open in a new tab.</li><li>Copy clone copies the clone command and confirms with a short message.</li><li>Actions are visible without scrolling at 1440 x 900.</li><li>Page has its own URL and a back link to the drawer.</li></ul></div>
+<div class="v"><h3>B: Centered hero with fact row (desktop)</h3><a href="img/store-desktop-B.webp"><img data-img="store-desktop-B" alt="Store page variant B: centered hero, row of four fact cards, README" src="img/store-desktop-B.webp"></a>
+<p>Centered hero with the action row, then four fact cards in one row (language, stars, last update, latest release), then README and the clone box.</p>
+<ul><li>Same action rules as A: Download hidden without a release.</li><li>Fact row has 4 cards; Latest release card is hidden when there is no release.</li><li>README start is visible without scrolling at 1440 x 900.</li><li>Actions are visible without scrolling.</li></ul></div>
+<div class="v"><h3>A: Bottom sheet, two states (phone)</h3><a href="img/store-sheet-A.webp"><img data-img="store-sheet-A" alt="Phone bottom sheet variant A: half open over the grid, and fully expanded" src="img/store-sheet-A.webp"></a>
+<p>Half open: the sheet covers about 55 percent of the screen over a dimmed grid, with Download and Open repo as two big buttons and Website and Copy clone below. Expanded: a full page with a close control, actions, clone command and README.</p>
+<ul><li>Tapping an icon opens the half state; swipe up or tap expands; swipe down or tap the dimmed grid closes.</li><li>Half state shows icon, name, description, language, stars and all actions.</li><li>Expanded state shows the same content as the desktop page.</li><li>Download hidden without a release; the other buttons keep their place.</li><li>Open and expand transitions last 150 to 250 ms.</li></ul></div>
+<div class="v"><h3>B: Bottom sheet, two states (phone)</h3><a href="img/store-sheet-B.webp"><img data-img="store-sheet-B" alt="Phone bottom sheet variant B: compact half sheet, and expanded page with sticky action bar" src="img/store-sheet-B.webp"></a>
+<p>Half open: a compact sheet (about 42 percent) with a small Download button beside the title and text links for the other actions. Expanded: a full page with a sticky action bar at the bottom holding Download and a More menu.</p>
+<ul><li>Half state keeps more of the grid visible (sheet at most 45 percent of the screen).</li><li>Sticky bar in the expanded state is always visible and at least 44 px high.</li><li>Without a release, the sticky bar shows Open repo as the primary button.</li><li>Open repo, Website and Copy clone are reachable in two taps in every state.</li><li>Swipe and tap behaviour as in A.</li></ul></div>
+</div></section>
+
+<section><p class="note">Common to all sketches: wireframe level, letter tiles with language color instead of real icons, invented data (16 repositories, 6 categories). Sources: the HTML files in this folder; pictures: img/.</p></section>
+<script>
+const b=document.body,t=document.getElementById("t");
+function apply(){document.querySelectorAll("img[data-img]").forEach(i=>{i.src="img/"+i.dataset.img+(b.classList.contains("dark")?"-dark":"")+".webp"})}
+t.onclick=()=>{b.classList.toggle("dark");apply()};
+</script>
+</body></html>

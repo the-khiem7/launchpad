@@ -1,0 +1,27 @@
+---
+// App icon, drawn at build time. Needs <IconSprite> once on the same page.
+//  - repo has its own icon file: the image in a glass squircle; if it fails to load the generated icon stays.
+//  - otherwise: SVG squircle, gradient from the language color, inner highlight, pictogram by category.
+//  - glyph "letter": the first letter of the name (last fallback, only when asked for).
+import { iconColors } from '../lib/icon.ts';
+import '../styles/icon.css';
+
+interface Props {
+  repo: { name: string; category: string; languageColor: string | null; iconUrl: string | null; glyph: string };
+  /** Size in px; default comes from the --s CSS variable (68). */
+  size?: number;
+}
+const { repo, size } = Astro.props;
+const c = iconColors(repo.languageColor, repo.category);
+const letter = (Array.from(repo.name.trim())[0] ?? '?').toUpperCase();
+---
+<span class="appicon" style={size ? `--s:${size}px` : undefined} aria-hidden="true">
+  <svg viewBox="0 0 64 64" focusable="false">
+    <rect width="64" height="64" rx="16" fill={`url(#ig-${c.key})`} />
+    <use href="#ig-frame" width="64" height="64" />
+    {repo.glyph === 'letter'
+      ? <text x="32" y="43" text-anchor="middle" font-size="30" font-weight="700" fill="#fff" font-family="system-ui, sans-serif">{letter}</text>
+      : <use href={`#pg-${repo.glyph}`} width="64" height="64" />}
+  </svg>
+  {repo.iconUrl && <img src={repo.iconUrl} alt="" width="64" height="64" loading="lazy" decoding="async" referrerpolicy="no-referrer" onload="this.dataset.ok=1" onerror="this.remove()" />}
+</span>

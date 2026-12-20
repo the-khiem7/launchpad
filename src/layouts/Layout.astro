@@ -1,0 +1,53 @@
+---
+// Page shell for every view: head, theme, glass background, optional View Transitions.
+import { ClientRouter } from 'astro:transitions';
+import { normalizeBase } from '../lib/paths.ts';
+import '../styles/tokens.css';
+import '../styles/base.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  /** Turn on Astro View Transitions (ClientRouter) for navigation between views. */
+  transitions?: boolean;
+  /** Class for <body>. */
+  bodyClass?: string;
+}
+const { title = 'Launchpad', description = 'A small launcher for my public repositories.', transitions = false, bodyClass = '' } = Astro.props;
+const base = normalizeBase(import.meta.env.BASE_URL);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+    <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />
+    <script is:inline>
+      (function () {
+        function apply() {
+          var t;
+          try { t = localStorage.getItem('launchpad-theme'); } catch (e) {}
+          if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+          document.documentElement.dataset.theme = t;
+        }
+        apply();
+        document.addEventListener('astro:after-swap', apply);
+        document.addEventListener('click', function (e) {
+          var b = e.target && e.target.closest && e.target.closest('[data-theme-toggle]');
+          if (!b) return;
+          var n = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+          document.documentElement.dataset.theme = n;
+          try { localStorage.setItem('launchpad-theme', n); } catch (x) {}
+        });
+      })();
+    </script>
+    {transitions && <ClientRouter />}
+  </head>
+  <body class={bodyClass}>
+    <div class="bg" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i></div>
+    <slot />
+  </body>
+</html>

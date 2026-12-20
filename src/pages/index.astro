@@ -1,6 +1,105 @@
 ---
+// Drawer view: search, featured dock, category tabs, filter chips and the grouped icon grid.
+// Data is read at build time; the small script in src/lib/drawer.ts only filters what is already on the page.
+import Layout from '../layouts/Layout.astro';
+import IconSprite from '../components/IconSprite.astro';
+import ThemeToggle from '../components/ThemeToggle.astro';
+import Tile from '../components/Tile.astro';
+import { loadSiteData } from '../lib/site-data.ts';
+import { normalizeBase } from '../lib/paths.ts';
+import type { Item } from '../lib/drawer.ts';
+import '../styles/drawer.css';
+
+const base = normalizeBase(import.meta.env.BASE_URL);
+const data = loadSiteData();
+const catTitle = new Map(data.categories.map((c) => [c.id, c.title]));
+const groups = data.categories
+  .map((c) => ({ cat: c, repos: data.repos.filter((r) => r.category === c.id) }))
+  .filter((g) => g.repos.length > 0);
+
+const items: Item[] = data.repos.map((r) => ({
+  i: r.slug, n: r.name, r: r.repoName, d: r.description, l: r.language ?? '',
+  c: catTitle.get(r.category) ?? '', g: r.category,
+  a: r.releaseUrl ? 1 : 0, w: r.homepage ? 1 : 0, t: Date.parse(r.pushedAt) || 0,
+}));
+// "<" is escaped so no repo text can close the script tag.
+const json = JSON.stringify(items).replace(/</g, '\\u003c');
 ---
-<html lang="en">
-  <head><meta charset="utf-8" /><title>Launchpad</title></head>
-  <body>Launchpad</body>
-</html>
+<Layout title="Launchpad" description={`My ${data.repos.length} public repositories as a small app drawer.`}>
+  <IconSprite repos={data.repos} />
+  <div id="drawer" class="drawer z">
+    <div class="bar">
+      <header class="top">
+        <h1 class="brand">Launchpad</h1>
+        <form class="search glass pill grow" role="search" autocomplete="off">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6"/><path d="M13 13l5 5"/></svg>
+          <label class="sr-only" for="q">Search repositories</label>
+          <input id="q" type="search" placeholder={`Search ${data.repos.length} repositories`} autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-keyshortcuts="/" />
+          <kbd class="key" aria-hidden="true">/</kbd>
+        </form>
+        <button type="button" id="filters-toggle" class="chip filters-btn glass pill" aria-expanded="false" aria-controls="chips">Filters<span class="n"></span></button>
+        <ThemeToggle />
+      </header>
+      <div class="controls">
+        <div class="segwrap">
+          <div class="seg glass pill" role="group" aria-label="Category">
+            <button type="button" class="tab" data-cat="all" aria-pressed="true">All</button>
+            {groups.map((g) => <button type="button" class="tab" data-cat={g.cat.id} aria-pressed="false">{g.cat.short}</button>)}
+          </div>
+        </div>
+        <div class="chips" id="chips" role="group" aria-label="Filters">
+          <button type="button" class="chip glass pill" data-chip="rel" aria-pressed="false">Has release</button>
+          <button type="button" class="chip glass pill" data-chip="web" aria-pressed="false">Has website</button>
+          <div class="lang">
+            <button type="button" class="chip glass pill" data-lang-btn aria-haspopup="true" aria-expanded="false" aria-controls="lang-menu" aria-pressed="false">
+              <span class="lbl">Language</span>
+              <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M2 3.5L5 6.5 8 3.5"/></svg>
+            </button>
+            <div class="menu glass r20" id="lang-menu" data-lang-menu hidden>
+              <button type="button" data-lang="" aria-pressed="true">Any language</button>
+              {data.languages.map((l) => <button type="button" data-lang={l} aria-pressed="false">{l}</button>)}
+            </div>
+          </div>
+          <button type="button" class="chip glass pill" data-chip="recent" aria-pressed="false" aria-label="Updated in the last 30 days">Updated 30 d</button>
+        </div>
+      </div>
+    </div>
+
+    {data.pinned.length > 0 && (
+      <section class="featured" aria-labelledby="featured-h">
+        <h2 class="label" id="featured-h">Featured</h2>
+        <nav class="dock glass" aria-labelledby="featured-h">
+          {data.pinned.slice(0, 5).map((r) => <Tile repo={r} base={base} />)}
+        </nav>
+      </section>
+    )}
+
+    <main>
+      <div class="groups">
+        {groups.map((g) => (
+          <section class="group glass-md r24" data-cat={g.cat.id} aria-labelledby={`h-${g.cat.id}`}>
+            <h2 class="h-group" id={`h-${g.cat.id}`}>{g.cat.title}<span class="count">{g.repos.length}</span></h2>
+            <div class="grid">
+              {g.repos.map((r) => <Tile repo={r} base={base} />)}
+            </div>
+          </section>
+        ))}
+      </div>
+      <div class="empty glass r24" id="empty" hidden>
+        <svg width="40" height="40" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6"/><path d="M13 13l5 5"/></svg>
+        <h2>Nothing found<span id="empty-q"></span></h2>
+        <p class="muted">Try a shorter word, or clear the filters.</p>
+        <button type="button" class="btn glass pill" data-reset>Clear search and filters</button>
+      </div>
+    </main>
+
+    <footer class="foot"><ThemeToggle /></footer>
+    <p id="live" class="sr-only" role="status" aria-live="polite"></p>
+  </div>
+  <script type="application/json" id="lp-data" set:html={json} />
+  <script>
+    import { initDrawer } from '../lib/drawer.ts';
+    initDrawer();
+    document.addEventListener('astro:after-swap', initDrawer);
+  </script>
+</Layout>

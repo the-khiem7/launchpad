@@ -1,0 +1,13 @@
+---
+// One repository as an icon with a short name and a language dot; links to its page.
+import AppIcon from './AppIcon.astro';
+import type { SiteRepo } from '../lib/site-data.ts';
+import { repoHref } from '../lib/paths.ts';
+
+interface Props { repo: SiteRepo; base: string; size?: number }
+const { repo, base, size } = Astro.props;
+---
+<a class="tile" href={repoHref(base, repo.slug)} data-slug={repo.slug} title={repo.language ? `${repo.name} (${repo.language})` : repo.name}>
+  <AppIcon repo={repo} size={size} />
+  <span class="nm">{repo.language && <span class="dot" style={`background:${repo.languageColor ?? 'var(--muted)'}`}></span>}<span class="t">{repo.name}</span></span>
+</a>

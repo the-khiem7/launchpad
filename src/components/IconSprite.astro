@@ -1,0 +1,30 @@
+---
+// Shared definitions for every AppIcon on the page (gradients, frame, pictograms).
+// Render it once per page, near the top of <body>, with the repos whose icons the page shows.
+import { PICTOGRAMS, iconColors } from '../lib/icon.ts';
+
+interface Props { repos: Array<{ languageColor: string | null; category: string }> }
+const { repos } = Astro.props;
+const seen = new Map<string, { top: string; bottom: string }>();
+for (const r of repos) {
+  const c = iconColors(r.languageColor, r.category);
+  if (!seen.has(c.key)) seen.set(c.key, c);
+}
+const grads = [...seen.entries()];
+---
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    {grads.map(([key, c]) => (
+      <linearGradient id={`ig-${key}`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color={c.top} /><stop offset="1" stop-color={c.bottom} /></linearGradient>
+    ))}
+    <linearGradient id="ig-hi" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".34" /><stop offset="1" stop-color="#fff" stop-opacity="0" /></linearGradient>
+    <clipPath id="ig-clip"><rect width="64" height="64" rx="16" /></clipPath>
+    <symbol id="ig-frame" viewBox="0 0 64 64">
+      <g clip-path="url(#ig-clip)"><path d="M0 0H64V26C46 33 18 33 0 26Z" fill="url(#ig-hi)" /></g>
+      <rect x=".5" y=".5" width="63" height="63" rx="15.5" fill="none" stroke="#fff" stroke-opacity=".28" />
+    </symbol>
+    {Object.entries(PICTOGRAMS).map(([name, body]) => (
+      <symbol id={`pg-${name}`} viewBox="0 0 64 64"><g fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" opacity=".96" set:html={body} /></symbol>
+    ))}
+  </defs>
+</svg>

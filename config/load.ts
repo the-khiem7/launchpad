@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { parseYaml } from "./yaml-lite.ts";
 
-export type Category = { id: string; title: string; blurb: string; icon: string; order: number };
+export type Category = { id: string; title: string; blurb: string; icon: string; order: number; short?: string };
 export type Override = { name?: string; category?: string; hidden?: boolean; icon?: string };
 export type Config = {
   default_category: string;

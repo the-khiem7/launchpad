@@ -60,7 +60,8 @@ pinned: [irys-desktop, agentmindstudio, baselinedocs-skills, remotune, commit-co
 
 # Repositories to leave out of the site entirely (a short list of names).
 # The same can be done per repo with "hidden: true" under overrides.
-# Kept empty on purpose. Candidates you may want to hide:
+# Hidden by the owner: the profile page and the early school exercises.
+# Other candidates left visible for now:
 #   the-khiem7                          profile page of the account, not a project
 #   hextra-starter-template             an unchanged starter template
 #   first-dev-sec-ops-journey           a template for a documentation site
@@ -69,7 +70,7 @@ pinned: [irys-desktop, agentmindstudio, baselinedocs-skills, remotune, commit-co
 #   experientialentrepreneurship1       a course page, no code
 #   aws-firstcloudjourney               description is only a link
 #   wed-appleweb, ttk-piano-center-jsp  early school exercises
-hidden: []
+hidden: [the-khiem7, wed-appleweb, ttk-piano-center-jsp]
 
 # Changes for single repositories. The key is the repo name (lowercase).
 # Every field is optional:

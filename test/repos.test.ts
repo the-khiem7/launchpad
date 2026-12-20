@@ -34,6 +34,7 @@ test('filter: hidden list is case-insensitive', async () => {
 test('hidden list is read from config text', () => {
   assert.deepEqual(parseHidden('title: x\nhidden:\n  - a-repo\n  - "b-repo" # note\nother: 1\n'), ['a-repo', 'b-repo']);
   assert.deepEqual(parseHidden('title: x\n'), []);
+  assert.deepEqual(parseHidden('hidden: [a-repo, "b-repo"] # note\nother: 1\n'), ['a-repo', 'b-repo']);
 });
 
 test('mapping: fields, nulls and clone url', async () => {

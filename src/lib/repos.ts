@@ -117,6 +117,8 @@ export function parseHidden(yaml: string): string[] {
   const out: string[] = [];
   let inside = false;
   for (const line of yaml.split(/\r?\n/)) {
+    const inl = line.match(/^hidden\s*:\s*\[(.*)\]\s*(#.*)?$/);
+    if (inl) { for (const p of inl[1].split(',')) { const v = p.trim().replace(/^["']|["']$/g, ''); if (v) out.push(v); } continue; }
     if (/^hidden\s*:\s*$/.test(line)) { inside = true; continue; }
     if (inside) {
       const m = line.match(/^\s+-\s*["']?([^"'#]+?)["']?\s*(#.*)?$/);

@@ -204,6 +204,12 @@ overrides:
   irys-desktop:
     name: "IRYS"
     category: apps
+  backseat:
+    name: "BackSeat"
+    category: devtools
+  launchpad:
+    name: "Launchpad"
+    category: apps
   jenkins-docker-builder:
     name: "Jenkins Docker Builder"
     category: cloud
